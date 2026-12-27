@@ -1,6 +1,8 @@
 # Safety
 
-These need the user's approval every time, in every mode:
+These need the user's approval in every mode. Ask each time; the one exception is a
+consent the user gives in advance for a whole unattended run, which covers only what
+they named (publishing is never covered).
 
 - publishing the game,
 - spending money or creating paid items,

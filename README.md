@@ -59,9 +59,9 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 ## Requirements
 
-For the planned Roblox version: Claude Code and Roblox Studio with its MCP server.
+Claude Code and Roblox Studio with its MCP server.
 Blender with its MCP server is needed only to make models. Jira or GitHub only if you track tasks there.
-Setup will be guided by the plugin itself.
+`/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
 
 ## Commands
 

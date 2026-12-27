@@ -22,7 +22,11 @@ forge/
 - Project: <what identifies it to the engine adapter>
 - Type: new | existing
 - Language: <language of the conversation>
-- Stage: started | designed | planned | building
+- Stage: started | designed | planned | building | done
+- Map: confirmed (existing games, once the user confirms it)
+- Mode: supervised | automatic (set by /forge:plan)
+- Tracker: jira | github | local (set by /forge:plan)
+- Last task: <last finished task>
 - Next: <one sentence>
 - Updated: <YYYY-MM-DD>
 ```

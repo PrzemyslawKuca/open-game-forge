@@ -64,7 +64,7 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 ## Requirements
 
 Claude Code and Roblox Studio with its MCP server.
-Blender with its MCP server is needed only to make models. Jira or GitHub only if you track tasks there.
+Blender with its MCP server is optional. Jira or GitHub only if you track tasks there.
 `/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
 
 ## Commands
@@ -75,12 +75,13 @@ Blender with its MCP server is needed only to make models. Jira or GitHub only i
 |---|---|---|
 | `/forge:start` | Find where the project is and lead to the next step | 1 |
 | `/forge:design` | Shape the game idea | 1 |
+| `/forge:prototype` | Try the idea as a small playable demo | 1 |
 | `/forge:plan` | Turn the design into tasks | 1 |
 | `/forge:build` | Work through the tasks | 1 |
 | `/forge:playtest` | Play the game and find blockers | 2 |
 | `/forge:economy` | Simulate players and balance the economy | 2 |
 | `/forge:hud` | Design the interface for phones, tablets, computers and consoles | 2 |
-| `/forge:model` | Make models in Blender | 3 |
+| `/forge:model` | Make models with Studio generators or Blender, or bring your own | 3 |
 | `/forge:audit` | Check security, saved data and performance | 3 |
 | `/forge:publish` | Prepare a release | 3 |
 

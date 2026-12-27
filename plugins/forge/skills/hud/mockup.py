@@ -10,16 +10,18 @@ check is Studio's device emulator. The format is described in layout.md.
 
 import argparse
 import json
+import math
 import os
 import sys
 from html import escape
 
+TOP_BAR = 58  # offsets start below it, like Roblox's default safe area
 # width, height in points, then areas the game's own HUD should keep clear
 DEVICES = {
-    "phone": (844, 390, {"Roblox top bar": (0, 0, 844, 58), "thumbstick": (0, 210, 240, 180), "jump button": (704, 250, 140, 140)}),
-    "tablet": (1180, 820, {"Roblox top bar": (0, 0, 1180, 58), "thumbstick": (0, 580, 280, 240), "jump button": (980, 620, 200, 200)}),
-    "computer": (1920, 1080, {"Roblox top bar": (0, 0, 1920, 58)}),
-    "console": (1920, 1080, {"Roblox top bar": (0, 0, 1920, 58)}),
+    "phone": (844, 390, {"Roblox top bar": (0, 0, 844, TOP_BAR), "thumbstick": (0, 210, 240, 180), "jump button": (704, 250, 140, 140)}),
+    "tablet": (1180, 820, {"Roblox top bar": (0, 0, 1180, TOP_BAR), "thumbstick": (0, 580, 280, 240), "jump button": (980, 620, 200, 200)}),
+    "computer": (1920, 1080, {"Roblox top bar": (0, 0, 1920, TOP_BAR)}),
+    "console": (1920, 1080, {"Roblox top bar": (0, 0, 1920, TOP_BAR)}),
 }
 TOUCH = {"phone", "tablet"}
 TV_MARGIN = 0.05  # share of each side a television may cut off
@@ -37,9 +39,24 @@ class LayoutError(ValueError):
     pass
 
 
+def _number(value):
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value)
+
+
+def _text(value):
+    return isinstance(value, str) and all(c >= " " and not "\ud800" <= c <= "\udfff" for c in value)
+
+
+def _no_duplicates(pairs):
+    keys = [key for key, _ in pairs]
+    repeated = sorted({key for key in keys if keys.count(key) > 1})
+    if repeated:
+        raise LayoutError(f"'{repeated[0]}' appears twice")
+    return dict(pairs)
+
+
 def _pair(value, where, positive=False):
-    ok = (isinstance(value, list) and len(value) == 2
-          and all(isinstance(v, (int, float)) and not isinstance(v, bool) for v in value))
+    ok = isinstance(value, list) and len(value) == 2 and all(_number(v) for v in value)
     if not ok or (positive and min(value) <= 0):
         raise LayoutError(f"{where} must be two {'positive ' if positive else ''}numbers")
     return value
@@ -50,26 +67,35 @@ def load(data):
     screens = data.get("screens") if isinstance(data, dict) else None
     if not isinstance(screens, dict) or not screens:
         raise LayoutError("'screens' must be a non-empty object")
+    if len({name.lower() for name in screens}) < len(screens):
+        raise LayoutError("screen names must differ by more than capital letters")
     for screen, elements in screens.items():
-        if not screen.replace("-", "").replace("_", "").isalnum():
-            raise LayoutError(f"screen name '{screen}' may hold letters, digits, - and _ only")
+        if not screen.replace("-", "").replace("_", "").isalnum() or not screen.isascii() or len(screen) > 40:
+            raise LayoutError(f"screen name '{screen[:40]}' may hold up to 40 letters, digits, - and _")
+        if not isinstance(elements, list) or not elements:
+            raise LayoutError(f"{screen}: must be a non-empty list")
         seen = set()
         for element in elements:
             ident = element.get("id")
-            if not isinstance(ident, str) or not ident or ident in seen:
+            if not _text(ident) or not ident or ident in seen:
                 raise LayoutError(f"{screen}: every element needs a unique 'id'")
             seen.add(ident)
             overrides = element.get("per_device", {})
             if set(overrides) - set(DEVICES):
                 raise LayoutError(f"{ident}: unknown device in 'per_device'")
+            if any({"devices", "per_device", "id"} & set(o) for o in overrides.values()):
+                raise LayoutError(f"{ident}: 'per_device' cannot change id, devices or per_device")
             for variant in [element] + [{**element, **o} for o in overrides.values()]:
                 unknown = set(variant) - FIELDS
                 if unknown:
                     raise LayoutError(f"{ident}: unknown field '{sorted(unknown)[0]}'")
                 if variant.get("kind") not in ("button", "info", "panel"):
                     raise LayoutError(f"{ident}: 'kind' must be button, info or panel")
+                for field in ("label", "color", "text_color"):
+                    if not _text(variant.get(field, "")):
+                        raise LayoutError(f"{ident}.{field} must be plain text")
                 text_size = variant.get("text_size", 16)
-                if not isinstance(text_size, (int, float)) or isinstance(text_size, bool) or text_size <= 0:
+                if not _number(text_size) or text_size <= 0:
                     raise LayoutError(f"{ident}.text_size must be a positive number")
                 if variant.get("anchor") not in ANCHORS:
                     raise LayoutError(f"{ident}: unknown 'anchor'")
@@ -90,7 +116,7 @@ def place(element, device):
     w, h = element["size"]
     dx, dy = element.get("offset", [0, 0])  # positive values point into the screen
     x = ax * (width - w) + (-dx if ax == 1 else dx)
-    y = ay * (height - h) + (-dy if ay == 1 else dy)
+    y = TOP_BAR + ay * (height - TOP_BAR - h) + (-dy if ay == 1 else dy)
     return {**element, "box": (x, y, w, h)}
 
 
@@ -130,7 +156,8 @@ def check(screens):
                         add(ident, f"overlaps {other['id']}")
                 if item["kind"] == "button" and device in TOUCH and min(w, h) < MIN_TOUCH:
                     add(ident, f"too small to tap ({min(w, h)} < {MIN_TOUCH})")
-                if len(str(item.get("label", ""))) * item.get("text_size", 16) * 0.55 > w:
+                if item.get("label") and (len(item["label"]) * item.get("text_size", 16) * 0.55 > w
+                                          or item.get("text_size", 16) * 1.2 > h):
                     add(ident, "label may not fit")
                 if item.get("label") and item.get("text_size", 16) < MIN_TEXT[device]:
                     add(ident, f"text too small ({item.get('text_size', 16)} < {MIN_TEXT[device]})")
@@ -148,7 +175,8 @@ def draw(elements, device, title):
         mx, my = width * TV_MARGIN, height * TV_MARGIN
         out.append(f'<rect x="{mx}" y="{my}" width="{width - 2 * mx}" height="{height - 2 * my}" fill="none" stroke="#aab" stroke-dasharray="8"/>')
     shown = [p for p in (place(e, device) for e in elements) if p]
-    for item in sorted(shown, key=lambda p: p["kind"] != "panel"):  # panels behind their contents
+    # panels behind their contents, larger panels behind smaller ones
+    for item in sorted(shown, key=lambda p: (p["kind"] != "panel", -p["box"][2] * p["box"][3])):
         x, y, w, h = item["box"]
         size = item.get("text_size", 16)
         label_y = y + size * 1.4 if item["kind"] == "panel" else y + h / 2 + size * 0.35
@@ -159,6 +187,20 @@ def draw(elements, device, title):
     return "\n".join(out)
 
 
+def write(screens, folder):
+    os.makedirs(folder, exist_ok=True)
+    page = ['<!doctype html><meta charset="utf-8"><title>HUD mockup</title>',
+            '<body style="background:#111;color:#eee;font-family:sans-serif">']
+    for screen, elements in screens.items():
+        for device in DEVICES:
+            name = f"{screen}-{device}.svg"
+            with open(os.path.join(folder, name), "w", encoding="utf-8") as handle:
+                handle.write(draw(elements, device, f"{screen}, {device}"))
+            page.append(f'<h3>{escape(screen)}, {device}</h3><img src="{name}" style="max-width:100%">')
+    with open(os.path.join(folder, "index.html"), "w", encoding="utf-8") as handle:
+        handle.write("\n".join(page))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("layout")
@@ -166,23 +208,13 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         with open(args.layout, encoding="utf-8") as handle:
-            screens = load(json.load(handle))
+            screens = load(json.load(handle, object_pairs_hook=_no_duplicates))
+        if args.out:
+            write(screens, args.out)
     except (OSError, ValueError, AttributeError, TypeError) as error:
         print(f"Invalid layout: {error}", file=sys.stderr)
         return 1
-    if args.out:
-        os.makedirs(args.out, exist_ok=True)
-        page = ['<!doctype html><meta charset="utf-8"><title>HUD mockup</title>',
-                '<body style="background:#111;color:#eee;font-family:sans-serif">']
-        for screen, elements in screens.items():
-            for device in DEVICES:
-                name = f"{screen}-{device}.svg"
-                with open(os.path.join(args.out, name), "w", encoding="utf-8") as handle:
-                    handle.write(draw(elements, device, f"{screen}, {device}"))
-                page.append(f'<h3>{escape(screen)}, {device}</h3><img src="{name}" style="max-width:100%">')
-        with open(os.path.join(args.out, "index.html"), "w", encoding="utf-8") as handle:
-            handle.write("\n".join(page))
-    print(json.dumps({"findings": check(screens)}, indent=1, ensure_ascii=False))
+    print(json.dumps({"findings": check(screens)}, indent=1, ensure_ascii=True))
     return 0
 
 

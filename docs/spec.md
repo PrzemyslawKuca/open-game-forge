@@ -1,6 +1,6 @@
 # Forge: specification
 
-Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy`, `/forge:hud` (design and mockups; building it goes through `/forge:build`).
+Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy`, `/forge:hud` (design and mockups only).
 
 Forge is a Claude Code plugin that guides a person from an idea to a playable game, and improves games that already exist. Roblox comes first; Unity and Unreal are planned (see [Engines](#10-engines)).
 
@@ -46,7 +46,7 @@ A game can also be built from simple parts only.
 | `/forge:build` | Works through the tasks | the game, progress notes | 1 |
 | `/forge:playtest` | Plays the game as a player would; looks for blockers, errors and obvious imbalances | test report | 2 |
 | `/forge:economy` | Simulates players and analyses the economy | charts, proposed numbers | 2 |
-| `/forge:hud` | Designs the interface for the chosen devices | HUD design and implementation | 2 |
+| `/forge:hud` | Designs the interface for the chosen devices | HUD design (built by `/forge:build`) | 2 |
 | `/forge:model` | Makes or imports models from the chosen source and brings them into the engine | models | 3 |
 | `/forge:animate` | Animates characters, objects and interface in the confirmed style | animations | 3 |
 | `/forge:audit` | Security, data saving, mobile performance | audit report | 3 |

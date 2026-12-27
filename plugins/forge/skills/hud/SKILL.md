@@ -1,6 +1,6 @@
 ---
 name: hud
-description: Design a game's on-screen interface for phones, tablets, computers and consoles, with mockups to compare and checks for overlaps and unreachable buttons. Use when the user wants a HUD, menus, buttons, screen layouts, or says the interface is cluttered or broken on some device.
+description: Design a game's on-screen interface for phones, tablets, computers and consoles, with mockups to compare and checks for overlaps and buttons too small to tap. Use when the user wants a HUD, menus, buttons, screen layouts, or says the interface is cluttered or broken on some device.
 ---
 
 # Forge: hud
@@ -36,12 +36,12 @@ Python 3 (`python` on Windows); if it is missing, help the user install it.
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/hud/mockup.py" forge/hud.json --out forge/reports/hud
 ```
 
-Run it on its own, exactly as written, from the game folder. A different command
-being denied earlier says nothing about this one: still try it. Fix findings and run again. A finding you
+Run it on its own, from the game folder. Fix findings and run again. A finding you
 keep needs a reason the user hears.
 
 When the layout is open (a new game, or the user dislikes theirs), offer two
-arrangements that really differ and say which you would choose. Then ask the user
+arrangements that really differ, as two screens such as `play-a` and `play-b`,
+and say which you would choose. Then ask the user
 to open `forge/reports/hud/index.html` and react.
 
 The checks use approximate screen sizes and reserved areas. Say so: a mockup is
@@ -50,8 +50,8 @@ not a test on a device.
 ## 3. Hand over
 
 Once approved, leave one arrangement per screen in `hud.json`: remove the rejected
-ones, give the chosen one the plain screen name and draw again with an empty
-`forge/reports/hud`. Then write `forge/hud.md`: screens, what each shows,
+ones, give the chosen one the plain screen name and draw again. Old drawings may
+stay; delete them only with the user's approval. Then write `forge/hud.md`: screens, what each shows,
 behaviour on each input type, feedback on press, and which menus hide the movement
 controls. If there is a plan, add tasks the way
 `${CLAUDE_PLUGIN_ROOT}/core/tasks.md` describes, with the criterion "matches

@@ -56,7 +56,9 @@ If you cannot, say the point is unverified.
 ## Interface and devices
 
 Call `get_best_practices` for current input and interface APIs before writing any.
-From the [adaptive design guidelines](https://create.roblox.com/docs/en-us/production/publishing/adaptive-design):
+Sources: [adaptive design](https://create.roblox.com/docs/en-us/production/publishing/adaptive-design),
+[on-screen containers](https://create.roblox.com/docs/en-us/ui/on-screen-containers),
+[console guidelines](https://create.roblox.com/docs/en-us/production/publishing/console-guidelines).
 
 - Every action works by touch, keyboard and mouse, and gamepad. Gamepad and keyboard need visible focus.
 - Branch on `UserInputService.PreferredInput` for prompts and layouts, not on guesses about the device.

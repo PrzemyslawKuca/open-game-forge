@@ -12,7 +12,7 @@ import mockup  # noqa: E402
 
 def element(**changes):
     base = {"id": "shop", "kind": "button", "label": "Shop", "anchor": "right",
-            "offset": [120, 0], "size": [120, 64], "text_size": 24}
+            "offset": [120, -40], "size": [120, 64], "text_size": 24}
     base.update(changes)
     return base
 
@@ -29,6 +29,8 @@ class MockupTest(unittest.TestCase):
     def test_offsets_point_into_the_screen(self):
         box = mockup.place(element(anchor="bottom-right", offset=[10, 20]), "phone")["box"]
         self.assertEqual(box, (844 - 120 - 10, 390 - 64 - 20, 120, 64))
+        top = mockup.place(element(anchor="top", offset=[0, 8]), "phone")["box"]
+        self.assertEqual(top[1], mockup.TOP_BAR + 8)
 
     def test_reserved_areas_only_matter_where_they_exist(self):
         corner = element(anchor="bottom-right", offset=[0, 0])
@@ -57,6 +59,11 @@ class MockupTest(unittest.TestCase):
     def test_long_labels(self):
         self.assertIn("label may not fit", problems(element(label="x" * 40)))
 
+    def test_the_documented_example_is_clean(self):
+        text = (Path(mockup.__file__).parent / "layout.md").read_text(encoding="utf-8")
+        example = json.loads(text.split("```json")[1].split("```")[0])
+        self.assertEqual([], mockup.check(mockup.load(example)))
+
     def test_per_device_override_and_device_list(self):
         small = element(per_device={"phone": {"size": [30, 30]}}, devices=["phone"])
         self.assertIsNone(mockup.place(small, "computer"))
@@ -69,6 +76,12 @@ class MockupTest(unittest.TestCase):
                     {"screens": {"play": [element(sise=[1, 1])]}},
                     {"screens": {"play": [element(size=[0, 10])]}},
                     {"screens": {"play": [element(devices=["watch"])]}},
+                    {"screens": {"play": [element()], "Play": [element()]}},
+                    {"screens": {"play": []}},
+                    {"screens": {"play": [element(label=None)]}},
+                    {"screens": {"play": [element(label="\u0001")]}},
+                    {"screens": {"play": [element(size=[float("nan"), 10])]}},
+                    {"screens": {"play": [element(per_device={"phone": {"devices": []}})]}},
                     {"screens": {"play": [element(text_size="24")]}},
                     {"screens": {"play": [element(per_device={"phone": {"text_size": 0}})]}}):
             with self.assertRaises(mockup.LayoutError):

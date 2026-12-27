@@ -1,7 +1,8 @@
 # Design template
 
 Write `forge/design.md` with these sections, in the user's language. Keep it short:
-a page or two. Leave a section as "Open" until it is settled.
+a page or two. Leave a section as "Open" until it is settled. The words `Status`,
+`draft`, `approved` and `Open` stay in English: resuming depends on them.
 
 ```markdown
 # <Name or working title>

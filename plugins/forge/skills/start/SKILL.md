@@ -53,8 +53,8 @@ Update `forge/state.md`. Then tell the user, in this order:
 
 | State | Next step | Command |
 |---|---|---|
-| no `design.md` | shape the game idea | `/forge:design` |
-| design, no tasks | plan the tasks | `/forge:plan` |
+| no `design.md`, or one with `Status: draft` | shape the game idea | `/forge:design` |
+| approved design, no tasks | plan the tasks | `/forge:plan` |
 | tasks left | build | `/forge:build` |
 | all tasks done | test and balance | `/forge:playtest` |
 

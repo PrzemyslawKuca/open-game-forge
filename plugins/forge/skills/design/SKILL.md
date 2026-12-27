@@ -13,6 +13,7 @@ Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/conversation.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/safety.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/project-files.md`
+- `${CLAUDE_PLUGIN_ROOT}/core/taste.md`: your point of view, and the style guide.
 - [design-template.md](design-template.md), the shape of the result.
 
 This command writes only in `forge/`. It does not change the game.
@@ -28,7 +29,7 @@ Then look at `forge/design.md`:
 
 - **None:** interview from the beginning.
 - **Draft:** summarise what is settled and continue with the first unsettled topic, in interview order.
-- **Approved:** ask what the user wants.
+- **Approved:** if there is no `forge/style.md`, offer to write it (see [Finish](#finish)). Then ask what the user wants.
   - A small change: edit only that, after they agree to the wording.
   - A new feature: add a `## Feature: <name>` section with its own `Status: draft`, covering only the topics the feature touches, including its own first version. The rest of the design stays approved.
   - A new game design from scratch: rename the old file to `design-<date>.md` first.
@@ -98,6 +99,10 @@ otherwise say the name is unchecked. Never promise a name is free to use.
 Show a short summary of the whole design, pointing out what is still marked
 `(suggestion)`. Ask for approval.
 
-On approval set the status to approved and remove the `(suggestion)` marks. In
+On approval write `forge/style.md` as `taste.md` describes, from the confirmed
+style, and show it for a quick yes. If it already exists, change only what the
+user agreed to, and check a new feature against it.
+
+Then set the status to approved and remove the `(suggestion)` marks. In
 `state.md` set the next step, and set `Stage: designed` only if the stage was
 `started`: never move a project back. Point the user to `/forge:plan` and stop.

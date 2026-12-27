@@ -48,6 +48,7 @@ A game can also be built from simple parts only.
 | `/forge:economy` | Simulates players and analyses the economy | charts, proposed numbers | 2 |
 | `/forge:hud` | Designs the interface for the chosen devices | HUD design and implementation | 2 |
 | `/forge:model` | Makes or imports models from the chosen source and brings them into the engine | models | 3 |
+| `/forge:animate` | Animates characters, objects and interface in the confirmed style | animations | 3 |
 | `/forge:audit` | Security, data saving, mobile performance | audit report | 3 |
 | `/forge:publish` | Prepares the release: icon, thumbnails, description, age questionnaire, rules for paid random items | release checklist and assets | 3 |
 | `/forge:analytics` * | Compares real player data with the simulation | report | 3 |
@@ -74,6 +75,18 @@ A cheap answer to "does this make sense, and is it fun?" before the full build.
 3. **Verdict:** the user plays it and answers a few questions. Forge recommends: continue, change (with a proposal) or drop.
 
 The scope is agreed before building, to keep token use low. Forge can find broken or confusing parts, but whether the game is fun is judged by people playing it.
+
+### Animation
+
+`/forge:animate` uses what the engine already has, in this order of effort:
+
+- **Code tweens** for objects and interface (doors, pickups, buttons).
+- **Rig animations** for characters and creatures: ready-made ones, the engine's animation tools (Roblox: animation graphs), or Blender.
+- **Video to animation**, where the engine offers it (Roblox Studio does).
+
+Uploading anything, including a source video, needs the user's approval.
+
+No separate web renderer such as three.js: it cannot run inside Roblox, so its results would have to be rebuilt in the engine.
 
 ### Creative partner
 
@@ -179,7 +192,7 @@ Every test ends with a **short report** in one format:
 |---|---|---|
 | 1 | `start`, `design`, `prototype`, `plan`, `build` with a basic smoke test (the game starts, no errors, the new feature works), existing-game map, both modes | A new small test game (a simple collecting simulator) goes from idea to playable, including one unattended run |
 | 2 | `playtest`, `economy`, `hud` | The test game gets reports with proposed fixes, and its HUD works on the chosen devices |
-| 3 | `model`, `audit`, `publish`, `analytics`, `localize`, `audio` | Each command completes its task on the test game |
+| 3 | `model`, `animate`, `audit`, `publish`, `analytics`, `localize`, `audio` | Each command completes its task on the test game |
 
 Each stage is also tried on a **copy** of an existing game.
 

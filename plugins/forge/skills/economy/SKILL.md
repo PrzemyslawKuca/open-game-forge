@@ -13,7 +13,8 @@ Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/reports.md`
 - [model.md](model.md), the format of the simulation's input.
 
-This command writes only in `forge/`. It does not change the game.
+This command writes only in `forge/`. It does not change the game. Without
+`forge/state.md`, ask whether this folder is the game folder before creating anything.
 
 ## The simulator
 
@@ -29,6 +30,14 @@ command may be refused where the plain one is allowed.
 ```bash
 python3 "${CLAUDE_PLUGIN_ROOT}/skills/economy/simulate.py" forge/economy.json --svg forge/reports/economy.svg
 ```
+
+For proposed numbers, use the second file and a second chart, so the first survives:
+
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/skills/economy/simulate.py" forge/economy-proposed.json --svg forge/reports/economy-proposed.svg
+```
+
+On Windows the command is `python`.
 
 ## 1. Gather the numbers
 
@@ -71,4 +80,5 @@ Ask which changes the user accepts. Move the accepted numbers to
 `forge/economy.json` and into `design.md`.
 
 The game itself is not changed here. List the exact script or object for each
-value, and add a task to `plan.md` if there is a plan.
+value, and if there is a plan add a task the way
+`${CLAUDE_PLUGIN_ROOT}/core/tasks.md` describes.

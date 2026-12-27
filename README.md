@@ -67,7 +67,7 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 ## Requirements
 
-Claude Code and Roblox Studio with its MCP server.
+Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy`.
 Blender with its MCP server is optional. Jira or GitHub only if you track tasks there.
 `/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
 

@@ -130,6 +130,35 @@ class SimulateTest(unittest.TestCase):
 
         self.assertLess(abs(size(500) - size(10)), 100)
 
+    def test_runaway_growth_is_an_error_not_a_crash(self):
+        data = model(items=[{"id": "bag", "cost": {"coins": 1}, "max": 5000, "multiply_income": 2}])
+        with self.assertRaises(simulate.ModelError):
+            simulate.run(data)
+
+    def test_one_unreachable_item_is_a_blocker_even_beside_others(self):
+        data = model(currencies=["coins", "gems"],
+                     items=upgrades(20, 1.15, 500) + [{"id": "crown", "cost": {"gems": 1}}])
+        self.assertIn("blocker: cannot ever afford", problems(data))
+
+    def test_saving_daily_rewards_is_not_a_blocker(self):
+        data = model(income_per_minute={}, daily_reward={"coins": 1})
+        self.assertNotIn("blocker: cannot ever afford", problems(data))
+
+    def test_typos_cycles_and_duplicates_are_rejected(self):
+        player = {"name": "x", "minutes_per_session": 1, "sessions_per_day": 1, "days": 1}
+        for bad in (model(items=[{"id": "bag", "cost": {"coins": 1}, "add_per_min": {}}]),
+                    model(players=[player, player]),
+                    model(targets={"reach": [{"item": "bag", "players": ["Regular"]}]}),
+                    model(items=[{"id": "a", "cost": {"coins": 1}, "requires": ["b"]},
+                                 {"id": "b", "cost": {"coins": 1}, "requires": ["a"]}])):
+            with self.assertRaises(simulate.ModelError):
+                simulate.run(bad)
+
+    def test_the_documented_example_has_no_early_purchase(self):
+        text = (Path(simulate.__file__).parent / "model.md").read_text(encoding="utf-8")
+        example = json.loads(text.split("```json")[1].split("```")[0])
+        self.assertNotIn("too fast", problems(example))
+
     def test_command_line_writes_valid_chart(self):
         with tempfile.TemporaryDirectory() as folder:
             path, svg = os.path.join(folder, "m.json"), os.path.join(folder, "c.svg")

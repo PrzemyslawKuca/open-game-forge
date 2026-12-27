@@ -1,6 +1,6 @@
 # Economy model
 
-`forge/economy.json`, the input of `simulate.py`. Times are minutes of active play.
+`forge/economy.json`, the input of `simulate.py`. Times are minutes of active play. Unknown fields are rejected, so typos surface.
 
 ```json
 {
@@ -9,7 +9,7 @@
   "income_per_minute": {"coins": 30},
   "daily_reward": {"coins": 50},
   "items": [
-    {"id": "bag", "cost": {"coins": 40}, "growth": 1.6, "max": 5,
+    {"id": "bag", "cost": {"coins": 100}, "growth": 1.6, "max": 5,
      "add_per_minute": {"coins": 10}},
     {"id": "magnet", "cost": {"coins": 400}, "requires": ["bag"], "multiply_income": 1.5}
   ],
@@ -23,7 +23,8 @@
   "targets": {
     "reach": [{"item": "bag", "min_minutes": 1, "max_minutes": 3, "players": ["regular"]}],
     "max_wait_minutes": 10,
-    "max_surplus_ratio": 3
+    "max_surplus_ratio": 3,
+    "min_content_minutes": 30
   }
 }
 ```
@@ -35,8 +36,12 @@
 | `add_per_minute`, `multiply_income` | what the item does to income |
 | `daily_reward` | given once on each day the player plays |
 | `rebirth` | buying `after` resets items and balances and adds `income_bonus` to income |
+| `min_content_minutes` | running out of things to buy is a problem only before this; without it, always |
 | `count` | players of this profile; each differs by up to `spread` (default 0.3) |
 | `efficiency` | share of the ideal income the player really earns |
+
+Simulated players never save up for something while a cheaper thing is on sale, so
+an expensive item next to cheap repeatable ones may show as `never bought`.
 
 For random drops use the expected value: a 10% chance of 50 coins is 5 coins.
 A thing that cannot be expressed here (trading, crafting chains, timers, limited

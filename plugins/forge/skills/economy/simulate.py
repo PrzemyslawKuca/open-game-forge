@@ -45,16 +45,42 @@ def _amounts(value, where, currencies, positive=False):
     return out
 
 
+def _known(raw, where, keys):
+    if not isinstance(raw, dict):
+        raise ModelError(f"{where} must be an object")
+    unknown = sorted(set(raw) - set(keys.split()))
+    if unknown:
+        raise ModelError(f"{where}: unknown field '{unknown[0]}'")
+
+
+def _reject_cycles(items):
+    requires = {item["id"]: item["requires"] for item in items}
+    done = set()
+
+    def visit(ident, path):
+        if ident in path:
+            raise ModelError(f"items require each other: {ident}")
+        if ident not in done:
+            for needed in requires[ident]:
+                visit(needed, path | {ident})
+            done.add(ident)
+
+    for ident in requires:
+        visit(ident, frozenset())
+
+
 def load(data):
     """Validate a model and return it with defaults filled in."""
     if not isinstance(data, dict):
         raise ModelError("the model must be a JSON object")
+    _known(data, "model", "currencies start income_per_minute daily_reward items rebirth players targets")
     currencies = data.get("currencies")
     if not isinstance(currencies, list) or not currencies:
         raise ModelError("'currencies' must be a non-empty list")
 
     items, ids = [], set()
     for raw in data.get("items", []):
+        _known(raw, "item", "id cost growth max requires add_per_minute multiply_income")
         ident = raw.get("id")
         if not isinstance(ident, str) or not ident or ident in ids:
             raise ModelError("every item needs a unique text 'id'")
@@ -77,12 +103,14 @@ def load(data):
         unknown = [r for r in item["requires"] if r not in ids]
         if unknown:
             raise ModelError(f"{item['id']}.requires: unknown item '{unknown[0]}'")
+    _reject_cycles(items)
 
     players = []
     for raw in data.get("players", []):
+        _known(raw, "player", "name count spread minutes_per_session sessions_per_day days efficiency paid_multiplier")
         name = raw.get("name")
-        if not isinstance(name, str) or not name:
-            raise ModelError("every player needs a 'name'")
+        if not isinstance(name, str) or not name or any(p["name"] == name for p in players):
+            raise ModelError("every player profile needs a unique 'name'")
         players.append({
             "name": name,
             "minutes": _number(raw.get("minutes_per_session"), f"{name}.minutes_per_session", 0, True),
@@ -102,6 +130,7 @@ def load(data):
 
     rebirth = data.get("rebirth")
     if rebirth is not None:
+        _known(rebirth, "rebirth", "after income_bonus max")
         if rebirth.get("after") not in ids:
             raise ModelError("rebirth.after must name an item")
         rebirth = {
@@ -111,10 +140,15 @@ def load(data):
         }
 
     targets = data.get("targets", {})
+    _known(targets, "targets", "reach max_wait_minutes max_surplus_ratio min_content_minutes")
     reach = targets.get("reach", [])
+    names = {p["name"] for p in players}
     for target in reach:
+        _known(target, "targets.reach", "item min_minutes max_minutes players")
         if target.get("item") not in ids:
             raise ModelError("targets.reach: every entry needs an existing 'item'")
+        if not set(target.get("players", [])) <= names:
+            raise ModelError("targets.reach: 'players' names a profile that does not exist")
     return {
         "currencies": currencies,
         "start": _amounts(data.get("start", {}), "start", currencies),
@@ -126,6 +160,7 @@ def load(data):
         "reach": reach,
         "max_wait": targets.get("max_wait_minutes"),
         "max_surplus": targets.get("max_surplus_ratio", 3),
+        "min_content": targets.get("min_content_minutes"),
     }
 
 
@@ -155,7 +190,7 @@ def simulate_player(model, player):
                 for c, amount in item["add"].items():
                     add[c] = add.get(c, 0) + amount * count
                 factor *= item["multiply"] ** count
-        return {c: add.get(c, 0) * factor / 60 for c in model["currencies"]}
+        return {c: add.get(c, 0) * factor / 60 for c in model["currencies"]}, factor
 
     def price(item):
         return {c: a * item["growth"] ** owned[item["id"]] for c, a in item["cost"].items()}
@@ -175,11 +210,11 @@ def simulate_player(model, player):
                 longest = max(longest, missing / income[c] if income[c] > 0 else math.inf)
         return longest
 
-    def value(item, income):
+    def value(item, income, factor):
         """Lower is better: minutes of income the item costs per unit it returns."""
         cost = sum(price(item).values())
         total = sum(income.values()) * 60
-        gain = sum(item["add"].values()) + total * (item["multiply"] - 1)
+        gain = sum(item["add"].values()) * factor * item["multiply"] + total * (item["multiply"] - 1)
         return (0, cost / gain) if gain > 0 else (1, cost)
 
     rewarded_day = 0
@@ -193,11 +228,11 @@ def simulate_player(model, player):
         if steps > MAX_STEPS or played >= MAX_PLAY_SECONDS:
             capped = True
             break
-        income = rates()
+        income, factor = rates()
         candidates = available()
         affordable = [i for i in candidates if wait_for(price(i), income) == 0]
         if affordable:
-            item = min(affordable, key=lambda i: value(i, income))
+            item = min(affordable, key=lambda i: value(i, income, factor))
             for c, amount in price(item).items():
                 balance[c] -= amount
             owned[item["id"]] += 1
@@ -229,7 +264,16 @@ def simulate_player(model, player):
                 sessions_today -= sessions_per_day
                 day += 1
 
-    left = available()
+    left = [i for i in model["items"] if owned[i["id"]] < i["max"]]
+    sources = {c for c in model["currencies"]
+               if model["income"].get(c, 0) > 0 or model["daily"].get(c, 0) > 0
+               or any(i["add"].get(c, 0) > 0 for i in model["items"])}
+    stuck = []
+    for _ in model["items"]:  # items behind a stuck item are stuck too
+        for i in left:
+            no_source = any(c not in sources and balance[c] < a for c, a in price(i).items())
+            if i["id"] not in stuck and not owned[i["id"]] and (no_source or set(i["requires"]) & set(stuck)):
+                stuck.append(i["id"])
     if left:
         longest_wait = max(longest_wait, played - last_purchase)
     surplus = {}
@@ -249,8 +293,7 @@ def simulate_player(model, player):
         "everything_bought_at_minutes": None if left else last_purchase / 60,
         "balance": {c: round(v, 2) for c, v in balance.items()},
         "surplus_ratio": surplus,
-        "stuck": [i["id"] for i in left] if left and all(
-            math.isinf(wait_for(price(i), rates())) for i in left) else [],
+        "stuck": stuck,
         "capped": capped,
         "timeline": timeline,
     }
@@ -266,6 +309,8 @@ def population(model):
             if profile["count"] > 1:
                 for key in ("minutes", "sessions", "efficiency"):
                     player[key] *= 1 + rng.uniform(-profile["spread"], profile["spread"])
+                if profile["efficiency"] <= 1:  # nobody beats the ideal income
+                    player["efficiency"] = min(player["efficiency"], 1.0)
             crowd.append(player)
     return crowd
 
@@ -284,12 +329,16 @@ def _player_findings(model, r):
             yield "too fast", f"{ident} (at least {target['min_minutes']} min)", got["minutes"]
     if model["max_wait"] is not None and r["longest_wait_minutes"] > model["max_wait"]:
         yield "too few resources", f"minutes without a purchase (at most {model['max_wait']})", r["longest_wait_minutes"]
-    if r["everything_bought_at_minutes"] is not None:
-        yield "runs out of things to buy", "minutes until everything is bought", r["everything_bought_at_minutes"]
+    done_at = r["everything_bought_at_minutes"]
+    if done_at is not None:
+        if model["min_content"] is None or done_at < model["min_content"]:
+            yield "runs out of things to buy", "minutes until everything is bought", done_at
     else:
         for c, ratio in r["surplus_ratio"].items():
             if ratio is not None and ratio > model["max_surplus"]:
                 yield "too many resources", f"{c}: stock compared with the next price", None if math.isinf(ratio) else ratio
+    if r["capped"]:
+        yield "simulation stopped early", "too many purchases to play through; results are partial", None
     if r["stuck"]:
         yield "blocker: cannot ever afford", ", ".join(r["stuck"]), None
 
@@ -327,6 +376,12 @@ def check(model, results):
                 "share_of_players": len(values) / len(group),
                 "median": _percentile(measured, 0.5) if measured else None,
             })
+        for item in model["items"]:
+            ident = item["id"]
+            if not any(ident in r["bought"] for r in group) and not any(
+                    subject == ident or ident in group[0]["stuck"] for _, subject in hits):
+                findings.append({"player": name, "problem": "never bought", "subject": ident,
+                                 "share_of_players": 1.0, "median": None})
     return findings
 
 
@@ -397,7 +452,10 @@ def chart(results):
 
 def run(data):
     model = load(data)
-    results = [simulate_player(model, p) for p in population(model)]
+    try:
+        results = [simulate_player(model, p) for p in population(model)]
+    except OverflowError:
+        raise ModelError("prices or income grow too large; lower 'max', 'growth' or 'multiply_income'")
     return results, check(model, results)
 
 

@@ -116,6 +116,7 @@ Files live in the **game's** folder, not in the Forge repository:
   references/    screenshots, art and models from the user
   game-map.md    existing games only
   state.md       current stage, mode, last finished task
+  economy.json   economy model
   tasks/         local tracker only
   reports/       test, economy, audit and morning reports
 ```

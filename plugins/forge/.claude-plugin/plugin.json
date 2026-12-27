@@ -1,7 +1,7 @@
 {
   "name": "forge",
   "version": "0.1.0",
-  "description": "In design, no commands yet: guidance from a game idea to a playable game",
+  "description": "Early development: guidance from a game idea to a playable game",
   "author": { "name": "Przemysław Kuca" },
   "license": "MIT"
 }

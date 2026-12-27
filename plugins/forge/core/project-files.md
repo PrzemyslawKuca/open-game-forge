@@ -1,0 +1,45 @@
+# Project files
+
+Everything Forge remembers lives in `forge/` inside the **game** folder.
+
+```
+forge/
+  state.md       where the project is
+  game-map.md    existing games only
+  design.md      written by /forge:design
+  references/    the user's screenshots, art and models
+  tasks/         local tracker only
+  reports/       test and run reports
+```
+
+## state.md
+
+```markdown
+# Forge state
+
+- Game: <name>
+- Engine: roblox
+- Project: <what identifies it to the engine adapter>
+- Type: new | existing
+- Language: <language of the conversation>
+- Stage: started | designed | planned | building
+- Next: <one sentence>
+- Updated: <YYYY-MM-DD>
+```
+
+## game-map.md
+
+Short enough to read in two minutes. Facts seen in the project, with the path of
+each script or object. Mark a guess as a guess.
+
+```markdown
+# Game map
+
+## What the game is
+## Systems            (name, where it lives, what it does)
+## Economy            (currencies, how they are earned and spent, key numbers)
+## Saved data
+## Interface
+## Code style         (structure and naming to follow)
+## Not examined
+```

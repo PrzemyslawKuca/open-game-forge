@@ -48,7 +48,9 @@ numbers, and update `plan.md`.
 
 ## 3. Draft
 
-Write milestones and tasks as `tasks.md` describes. "Later" stays out. For an
+Write milestones and tasks as `tasks.md` describes. A task that makes something the
+player sees or reads has the criterion "matches `forge/style.md`", when that file
+exists. "Later" stays out. For an
 existing game, fit tasks to the systems in the map and start with a task that
 makes the restore point.
 

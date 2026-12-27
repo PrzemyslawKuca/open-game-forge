@@ -85,9 +85,11 @@ The scope is agreed before building, to keep token use low. Forge can find broke
 - **Design:** proposes distinct directions (visual style, characters, world, interface) so the user can compare them and combine parts.
 - **The user's material:** screenshots, concept art and 3D models set the direction (reading 3D files needs Blender; without it, screenshots of the models work). Forge describes what it reads from them (palette, shapes, mood, scale), asks the user to confirm, and keeps new content consistent with it. `/forge:model` and `/forge:hud` follow the same confirmed style.
 
+Forge has its own taste and says what it would choose, but the user's preference wins. The confirmed style becomes `forge/style.md`, which commands read before making anything the player sees, so the game stays consistent.
+
 References guide the style. Forge does not copy another game's characters, assets or name.
 
-The agreed style is recorded in `design.md`, and the user's files are kept in `forge/references/`.
+The agreed style is summarised in `design.md` and detailed in `style.md`, and the user's files are kept in `forge/references/`.
 
 ## 5. Existing games
 
@@ -113,6 +115,7 @@ Files live in the **game's** folder, not in the Forge repository:
 ```
 <game-folder>/forge/
   design.md      game design document
+  style.md       style guide
   references/    screenshots, art and models from the user
   game-map.md    existing games only
   state.md       current stage, mode, last finished task

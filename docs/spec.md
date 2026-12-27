@@ -1,6 +1,6 @@
 # Forge: specification
 
-Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`, `/forge:plan`.
+Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy`.
 
 Forge is a Claude Code plugin that guides a person from an idea to a playable game, and improves games that already exist. Roblox comes first; Unity and Unreal are planned (see [Engines](#10-engines)).
 
@@ -20,6 +20,7 @@ Forge is a Claude Code plugin that guides a person from an idea to a playable ga
 | The engine's editor with its MCP (Roblox: Roblox Studio) | everything |
 | Blender with its MCP | optional: one way to make models, and reading supplied 3D files |
 | Jira or GitHub | only if chosen for task tracking |
+| Python 3 | the economy simulation |
 
 Each command checks the connections it needs before it starts. When one is missing, it walks the user through setting it up, step by step. Checks use light calls.
 
@@ -115,6 +116,7 @@ Files live in the **game's** folder, not in the Forge repository:
   references/    screenshots, art and models from the user
   game-map.md    existing games only
   state.md       current stage, mode, last finished task
+  economy.json   economy model
   tasks/         local tracker only
   reports/       test, economy, audit and morning reports
 ```
@@ -163,7 +165,7 @@ Every test ends with a **short report** in one format:
 |---|---|---|---|
 
 - **Playtest** runs after each milestone and on demand. Forge starts the game, moves the character, uses the interface and takes screenshots. It also checks the first five minutes: does a new player know what to do and get a reward quickly?
-- **Economy:** finds where players get too many or too few resources. Forge proposes targets for the genre (for example time to first upgrade), the user approves them, and a simulation compares them with several player types: casual, regular, grinder, paying. Changes are applied only after acceptance.
+- **Economy:** finds where players get too many or too few resources. Forge proposes targets for the genre (for example time to first upgrade), the user approves them, and a simulation compares them with a crowd of players of several types: casual, regular, grinder, paying. It is a program, not the model's estimate, so its cost does not grow with the number of players. Changes are applied only after acceptance. Until building is released, `economy` updates the numbers in `forge/` and lists what to change in the game.
 - **Audit:** exploitable server calls, loss of saved progress, performance on weak phones.
 
 **Limit:** a live playtest cannot play through many hours of progression or judge whether the game is fun. Live play finds blockers, errors and obvious imbalances; simulation finds long-term ones.

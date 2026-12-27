@@ -26,6 +26,8 @@ forge/
 - Map: confirmed (existing games, once the user confirms it)
 - Mode: supervised | automatic (set by /forge:plan)
 - Tracker: jira | github | local (set by /forge:plan)
+- Demo place: <where /forge:prototype built>
+- Prototype: continue | change | drop
 - Last task: <last finished task>
 - Next: <one sentence>
 - Updated: <YYYY-MM-DD>

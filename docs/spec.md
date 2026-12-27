@@ -1,6 +1,6 @@
 # Forge: specification
 
-Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`.
+Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`, `/forge:prototype`.
 
 Forge is a Claude Code plugin that guides a person from an idea to a playable game, and improves games that already exist. Roblox comes first; Unity and Unreal are planned (see [Engines](#10-engines)).
 

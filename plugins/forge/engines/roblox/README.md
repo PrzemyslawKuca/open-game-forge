@@ -1,6 +1,6 @@
 # Roblox adapter
 
-Status: covers what `/forge:start` and `/forge:design` need. Other sections arrive with their commands.
+Status: covers what `/forge:start`, `/forge:design` and `/forge:prototype` need. Other sections arrive with their commands.
 
 Tool names below are bare; your MCP prefix may differ.
 
@@ -65,6 +65,31 @@ Search and tree results are capped. When one is cut off, narrow the query and re
 list anything you did not cover under **Not examined** in the map.
 
 Read the whole of each script that owns money, saved data or purchases.
+
+## Demo place
+
+The user opens it: **File** > **New** > **Baseplate**. Do not close or replace the
+place they have open; Studio can have both.
+
+Call `list_roblox_studios` and pick the new one. It passes the check when it is in
+Edit mode and `script_grep` and `search_game_tree` show only the template's
+content. If it holds anything else, show what and ask. Pass its `studio_id` on
+every call, so nothing reaches another open place.
+
+Record it in `state.md` as `Demo place:`. `Project:` stays the real game.
+
+## Building
+
+Load the fitting skills from `list_roblox_skills` and call `get_best_practices`
+before writing code. Use `multi_edit` for scripts and `execute_luau` for parts.
+Server scripts go in `ServerScriptService`, client scripts in
+`StarterPlayer.StarterPlayerScripts`, interface in `StarterGui`.
+
+## Running
+
+`start_stop_play` to start, `get_console_output` for errors,
+`character_navigation` and the input tools to play, `screen_capture` to look, then
+stop the playtest.
 
 ## Restore point
 

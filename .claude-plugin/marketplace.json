@@ -1,0 +1,12 @@
+{
+  "name": "open-game-forge",
+  "owner": { "name": "Przemysław Kuca" },
+  "description": "Skills for AI-assisted game development",
+  "plugins": [
+    {
+      "name": "forge",
+      "source": "./plugins/forge",
+      "description": "Guides you from a game idea to a playable game"
+    }
+  ]
+}

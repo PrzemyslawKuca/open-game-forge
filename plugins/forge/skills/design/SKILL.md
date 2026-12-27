@@ -100,5 +100,4 @@ Show a short summary of the whole design, pointing out what is still marked
 
 On approval set the status to approved and remove the `(suggestion)` marks. In
 `state.md` set the next step, and set `Stage: designed` only if the stage was
-`started`: never move a project back. Planning (`/forge:plan`) is not available in
-this version: say so plainly and stop.
+`started`: never move a project back. Point the user to `/forge:plan` and stop.

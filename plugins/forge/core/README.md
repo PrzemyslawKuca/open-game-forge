@@ -8,6 +8,8 @@ or engine tool: that belongs in `../engines/`.
 | [conversation.md](conversation.md) | how Forge talks to the user |
 | [safety.md](safety.md) | what needs approval |
 | [project-files.md](project-files.md) | files in the game folder |
+| [tasks.md](tasks.md) | milestones, tasks and trackers |
+| [modes.md](modes.md) | supervised and automatic |
 | [blender.md](blender.md) | Blender connection, for any engine |
 
-Modes, task tracking and the test report format arrive with the commands that use them.
+The test report format arrives with the commands that use it.

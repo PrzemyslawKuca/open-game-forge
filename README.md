@@ -6,15 +6,31 @@
 
 Open-source Claude Code skills that will guide you from a game idea to a playable game.
 
-![Status](https://img.shields.io/badge/status-design%20phase-orange)
+![Status](https://img.shields.io/badge/status-early%20development-orange)
 ![First engine](https://img.shields.io/badge/first%20engine-Roblox-red)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 </div>
 
 > [!NOTE]
-> OpenGameForge is in its design phase. **There is nothing to install yet.**
+> OpenGameForge is in early development. **One command works so far: `/forge:start`.**
 > The [specification](docs/spec.md) describes what is being built.
+
+## Try it
+
+You need Claude Code and Roblox Studio with its MCP server. `/forge:start` helps you connect them.
+
+```bash
+git clone https://github.com/PrzemyslawKuca/open-game-forge.git
+```
+
+Then open Claude Code in the folder of your game, pointing it at the plugin:
+
+```bash
+claude --plugin-dir /path/to/open-game-forge/plugins/forge
+```
+
+and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works. It does not change your game.
 
 ## Why
 
@@ -43,11 +59,13 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 ## Requirements
 
-For the planned Roblox version: Claude Code and Roblox Studio with its MCP server.
+Claude Code and Roblox Studio with its MCP server.
 Blender with its MCP server is needed only to make models. Jira or GitHub only if you track tasks there.
-Setup will be guided by the plugin itself.
+`/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
 
-## Planned commands
+## Commands
+
+Only `/forge:start` is available. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|

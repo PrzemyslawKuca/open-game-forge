@@ -5,7 +5,7 @@ detected engine.
 
 | Engine | Status |
 |---|---|
-| [roblox](roblox/) | first target |
+| [roblox](roblox/) | first target, partly written |
 | [unity](unity/) | planned |
 | [unreal](unreal/) | planned |
 

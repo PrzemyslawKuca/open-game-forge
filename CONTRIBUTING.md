@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for helping. The project is in its design phase, so feedback on the
+Thank you for helping. The project is in early development, so feedback on the
 [specification](docs/spec.md) is especially useful.
 
 ## Before a pull request

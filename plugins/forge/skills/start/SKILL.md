@@ -1,0 +1,63 @@
+---
+name: start
+description: Start or resume a game project with Forge. Checks the engine connection, records the project, maps an existing game and names the next step. Use when the user wants to make a new game, improve an existing one, or continue a Forge project.
+---
+
+# Forge: start
+
+`start` only reads the game. It never changes or saves it; the only files it writes are in `forge/`.
+
+Read these first:
+
+- `${CLAUDE_PLUGIN_ROOT}/core/conversation.md`: how to talk to the user.
+- `${CLAUDE_PLUGIN_ROOT}/core/safety.md`: what needs the user's approval.
+- `${CLAUDE_PLUGIN_ROOT}/core/project-files.md`: where Forge keeps its files and the format of `state.md`.
+
+Only Roblox is supported today. Its adapter is `${CLAUDE_PLUGIN_ROOT}/engines/roblox/README.md`.
+If the user wants Unity, Unreal or another engine, say it is planned and stop.
+
+## 1. Find the project
+
+Look for `forge/state.md` in the current folder.
+
+- **Found:** summarise it in a few lines (game, stage, next step). Do step 2 and compare the open project with `state.md`. If they differ, say which two they are, ask the user to open the right one, and wait; leave `state.md` as it is. If they match, go to step 5, or to step 4 when the game is existing and has no confirmed map.
+- **Not found:** ask whether this folder is the game folder. Create nothing until the user agrees. The home folder, a system folder and the Forge repository are not game folders: ask the user to open Claude Code in another folder and run `/forge:start` there.
+
+## 2. Connect the engine
+
+Follow **Detection** and **Connection** in the adapter.
+
+Done when the user has confirmed which open project is theirs. Without a connection, help the user set it up and stop there: nothing else in Forge works without it.
+
+## 3. New or existing game
+
+Ask. An open project does not answer this: it may be an empty template. For a new game, if the open project already has scripts or players, ask whether to build on it or open an empty one.
+
+Then write `forge/state.md`, so an interrupted run can resume.
+
+## 4. Map an existing game
+
+Skip for a new game.
+
+Follow **Reading a project** in the adapter, using read-only tools, and write `forge/game-map.md` in the format from `project-files.md`. If that file already exists, update it and keep the user's corrections.
+
+Show the user a short summary and ask them to correct it. Done when they confirm it; then add `Map: confirmed` to `state.md`.
+
+## 5. Save and hand over
+
+Update `forge/state.md`. Then tell the user, in this order:
+
+1. what is now known about their project,
+2. the next step, from the table below,
+3. whether that step is available.
+
+| State | Next step | Command |
+|---|---|---|
+| no `design.md` | shape the game idea | `/forge:design` |
+| design, no tasks | plan the tasks | `/forge:plan` |
+| tasks left | build | `/forge:build` |
+| all tasks done | test and balance | `/forge:playtest` |
+
+`/forge:start` is the only command available in this version. When the next step's command is missing, say so plainly and stop. The user can ask for help in ordinary conversation; present that as help outside the Forge workflow.
+
+Blender is only needed to make models. When the user asks about models, read `${CLAUDE_PLUGIN_ROOT}/core/blender.md`.

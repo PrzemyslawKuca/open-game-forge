@@ -1,6 +1,6 @@
 # Forge: specification
 
-Status: **draft**. Nothing described here is implemented yet.
+Status: **draft**. Implemented so far: `/forge:start`.
 
 Forge is a Claude Code plugin that guides a person from an idea to a playable game, and improves games that already exist. Roblox comes first; Unity and Unreal are planned (see [Engines](#10-engines)).
 
@@ -73,7 +73,7 @@ Before changing anything, Forge:
 
 1. reads the place,
 2. writes a short **game map** (systems, scripts, economy) and asks the user to confirm it,
-3. makes a restore point, and asks the user to do it when Forge cannot,
+3. makes a restore point before the first change (not while only reading), asking the user when Forge cannot,
 4. follows the existing structure and code style in what it adds.
 
 This is part of stage 1. `/forge:start` does it, and any command run on its own does it first if there is no game map yet.

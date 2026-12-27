@@ -53,6 +53,18 @@ Before stating what Roblox supports on a device, or what it allows a game to sel
 call `get_best_practices` and load the fitting skill from `list_roblox_skills`.
 If you cannot, say the point is unverified.
 
+## Interface and devices
+
+Call `get_best_practices` for current input and interface APIs before writing any.
+From the [adaptive design guidelines](https://create.roblox.com/docs/en-us/production/publishing/adaptive-design):
+
+- Every action works by touch, keyboard and mouse, and gamepad. Gamepad and keyboard need visible focus.
+- Branch on `UserInputService.PreferredInput` for prompts and layouts, not on guesses about the device.
+- Size with scale and constraints; keep interactive `ScreenGui`s inside `CoreUISafeInsets` (the default).
+- Some televisions cut off the edges: keep important things inside the TV-safe area.
+
+Verify with Studio's device and controller emulators.
+
 ## Reading a project
 
 Use the Studio MCP's own guidance first (`list_roblox_skills`), then read:

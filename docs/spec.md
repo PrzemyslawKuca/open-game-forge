@@ -18,12 +18,21 @@ Forge is a Claude Code plugin that guides a person from an idea to a playable ga
 |---|---|
 | Claude Code | everything |
 | The engine's editor with its MCP (Roblox: Roblox Studio) | everything |
-| Blender with its MCP | generating models and reading supplied 3D files. No other generator in the first version |
+| Blender with its MCP | optional: one way to make models, and reading supplied 3D files |
 | Jira or GitHub | only if chosen for task tracking |
 
 Each command checks the connections it needs before it starts. When one is missing, it walks the user through setting it up, step by step. Checks use light calls.
 
-Without Blender, a game is built from simple parts and ready-made assets. No mesh generation.
+### Where models come from
+
+The user chooses, per game or per model:
+
+- **The user's own** models and assets. They come first when provided.
+- **Engine generators** (Roblox: mesh and procedural model generation in Studio). Nothing extra to install.
+- **Blender**, for more control over the result.
+- **Ready-made assets** from the engine's store. Forge names the source and asks before inserting something another creator owns.
+
+A game can also be built from simple parts only.
 
 ## 3. Commands
 
@@ -31,12 +40,13 @@ Without Blender, a game is built from simple parts and ready-made assets. No mes
 |---|---|---|---|
 | `/forge:start` | Detects where the project is and leads to the next step | project state | 1 |
 | `/forge:design` | Interview, analysis and brainstorming | game design document | 1 |
+| `/forge:prototype` | Builds a small playable demo to check whether the idea is fun | demo and a verdict | 1 |
 | `/forge:plan` | Splits the design into milestones and tasks | tasks in the chosen tracker | 1 |
 | `/forge:build` | Works through the tasks | the game, progress notes | 1 |
 | `/forge:playtest` | Plays the game as a player would; looks for blockers, errors and obvious imbalances | test report | 2 |
 | `/forge:economy` | Simulates players and analyses the economy | charts, proposed numbers | 2 |
 | `/forge:hud` | Designs the interface for the chosen devices | HUD design and implementation | 2 |
-| `/forge:model` | Makes models in Blender and brings them into the engine | models | 3 |
+| `/forge:model` | Makes or imports models from the chosen source and brings them into the engine | models | 3 |
 | `/forge:audit` | Security, data saving, mobile performance | audit report | 3 |
 | `/forge:publish` | Prepares the release: icon, thumbnails, description, age questionnaire, rules for paid random items | release checklist and assets | 3 |
 | `/forge:analytics` * | Compares real player data with the simulation | report | 3 |
@@ -49,9 +59,20 @@ Without Blender, a game is built from simple parts and ready-made assets. No mes
 
 1. **Connection check.**
 2. **Design** (`design`): concept, then analysis, story and visual style, target devices, then brainstorming with proposed solutions. Devices default to all (phone, tablet, computer, console, VR); the user can narrow them.
-3. **Plan** (`plan`): the user chooses the tracker and the mode.
-4. **Build** (`build`): milestone by milestone, testing after each one.
-5. **Test and balance** (`playtest`, `economy`).
+3. **Prototype** (`prototype`, optional but recommended): check the idea before investing in it.
+4. **Plan** (`plan`): the user chooses the tracker and the mode.
+5. **Build** (`build`): milestone by milestone, testing after each one.
+6. **Test and balance** (`playtest`, `economy`).
+
+### Prototype
+
+A cheap answer to "does this make sense, and is it fun?" before the full build.
+
+1. **Paper check:** an honest assessment of the design: is the loop clear, why would someone return, what similar games suggest, what is most likely to fail. Nothing is built.
+2. **Demo:** only the core loop, from simple parts. No final art, story, saving or shop. It is built in an empty place, never inside an existing game.
+3. **Verdict:** the user plays it and answers a few questions. Forge recommends: continue, change (with a proposal) or drop.
+
+The scope is agreed before building, to keep token use low. Forge can find broken or confusing parts, but whether the game is fun is judged by people playing it.
 
 ### Creative partner
 
@@ -151,7 +172,7 @@ Every test ends with a **short report** in one format:
 
 | Stage | Scope | Done when |
 |---|---|---|
-| 1 | `start`, `design`, `plan`, `build` with a basic smoke test (the game starts, no errors, the new feature works), existing-game map, both modes | A new small test game (a simple collecting simulator) goes from idea to playable, including one unattended run |
+| 1 | `start`, `design`, `prototype`, `plan`, `build` with a basic smoke test (the game starts, no errors, the new feature works), existing-game map, both modes | A new small test game (a simple collecting simulator) goes from idea to playable, including one unattended run |
 | 2 | `playtest`, `economy`, `hud` | The test game gets reports with proposed fixes, and its HUD works on the chosen devices |
 | 3 | `model`, `audit`, `publish`, `analytics`, `localize`, `audio` | Each command completes its task on the test game |
 

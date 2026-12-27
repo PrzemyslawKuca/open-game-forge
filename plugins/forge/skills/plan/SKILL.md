@@ -18,38 +18,50 @@ not change the game.
 
 ## 1. Check what to plan
 
-Read `state.md`, `design.md`, and for an existing game `game-map.md`.
+Read `state.md`, `design.md`, `plan.md` if it exists, and for an existing game
+`game-map.md`.
 
-- **No design, or `Status: draft`:** send the user to `/forge:design` and stop.
-- **Existing game without a confirmed map:** send them to `/forge:start` and stop.
-- **Approved feature section, tasks already exist:** plan only that feature, numbering on from the last task.
-- **Plan already exists, nothing new:** show progress and ask what to change. Never rewrite or delete tasks that are doing or done.
+- **No `state.md`:** send the user to `/forge:start` and stop.
+- **No design, or its main `Status:` is draft:** send them to `/forge:design` and stop.
+- **Existing game without `Map: confirmed`:** send them to `/forge:start` and stop.
+
+What needs planning is every approved part that `plan.md` does not cover: `base`
+(the design's "First version") and each approved `## Feature:` section (its own
+first version). Draft features are left out; say so.
+
+- **No `plan.md`:** plan all of it.
+- **Something uncovered:** plan only that, numbering on from the last task, in new milestones.
+- **Nothing uncovered:** show progress and ask what to change. Never rewrite or delete tasks that are `doing` or `done`. Tasks the design no longer wants become `dropped`, after the user agrees.
 
 If the design has open questions that change what gets built, settle them now, one
 at a time, and record the answers in the design.
 
 ## 2. Ask
 
-One at a time, each with a recommendation:
+One at a time, each with a recommendation. Skip what `state.md` already records.
 
-1. **Tracker:** local files (recommended for a beginner), GitHub or Jira. Check its connection as `tasks.md` describes.
-2. **Mode:** supervised (recommended for the first milestone) or automatic.
+1. **Tracker:** local files (recommended for a beginner), GitHub or Jira.
+2. **Mode:** supervised (recommended for the first milestone) or automatic. For supervised: stop after each milestone (recommended) or each task.
+
+Change the tracker only when the user asks: move the unfinished tasks, keep their
+numbers, and update `plan.md`.
 
 ## 3. Draft
 
-Write milestones and tasks as `tasks.md` describes, from the design's first
-version only; "Later" stays out. For an existing game, fit tasks to the systems in
-the map and start with a task that makes the restore point.
+Write milestones and tasks as `tasks.md` describes. "Later" stays out. For an
+existing game, fit tasks to the systems in the map and start with a task that
+makes the restore point.
 
 Show a summary: each milestone, what the user will be able to play after it, and
 its tasks by title. Point out every task that needs the user. Ask for approval.
 
-Done when every item in the design's first version is covered by a task and the
-user approves.
+Done when every item in what you are planning is covered by a task and the user
+approves.
 
 ## 4. Save
 
-Create the tasks in the tracker. In `state.md` set `Tracker`, `Mode`,
-`Stage: planned` (only if it was `started` or `designed`) and the next step.
+Write `plan.md` and the tasks in the tracker. In `state.md` set `Tracker`, `Mode`,
+the next step, and `Stage: planned` (also when new tasks reopen a `done` project;
+leave `building` as it is).
 
 Building (`/forge:build`) is not available in this version: say so plainly.

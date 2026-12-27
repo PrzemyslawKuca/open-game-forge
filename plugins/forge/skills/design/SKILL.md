@@ -30,7 +30,7 @@ Then look at `forge/design.md`:
 - **Draft:** summarise what is settled and continue with the first unsettled topic, in interview order.
 - **Approved:** ask what the user wants.
   - A small change: edit only that, after they agree to the wording.
-  - A new feature: add a `## Feature: <name>` section with its own `Status: draft`, covering only the topics the feature touches. The rest of the design stays approved.
+  - A new feature: add a `## Feature: <name>` section with its own `Status: draft`, covering only the topics the feature touches, including its own first version. The rest of the design stays approved.
   - A new game design from scratch: rename the old file to `design-<date>.md` first.
 - **A file without a `Status:` line:** it is the user's own document. Move a copy to `forge/references/` and design from it; do not overwrite it before that copy exists.
 

@@ -4,7 +4,7 @@
 
 **From imagination to playable reality.**
 
-Open-source Claude Code skills that guide you from a game idea to a playable game.
+Open-source Claude Code skills that will guide you from a game idea to a playable game.
 
 ![Status](https://img.shields.io/badge/status-design%20phase-orange)
 ![First engine](https://img.shields.io/badge/first%20engine-Roblox-red)
@@ -20,7 +20,7 @@ Open-source Claude Code skills that guide you from a game idea to a playable gam
 
 Making a game takes design, programming, 3D modelling, interface work, balancing and testing.
 AI can help with each of them, but the pieces rarely connect.
-OpenGameForge brings them into one guided workflow, so that what you can make is limited by your imagination, not by technical complexity.
+OpenGameForge aims to bring them into one guided workflow, so that what you can make is limited by your imagination, not by technical complexity.
 
 ## Principles
 
@@ -32,7 +32,7 @@ OpenGameForge brings them into one guided workflow, so that what you can make is
 
 ## What it will do
 
-A Claude Code plugin called `forge`:
+OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). It will:
 
 - **Works as a creative partner.** Helps with the concept, genre, name, story and visual style, and adapts to your screenshots and models.
 - **Guides beginners** one question at a time, with a recommended answer for each.
@@ -40,6 +40,12 @@ A Claude Code plugin called `forge`:
 - **Builds it**, with your approval along the way or on its own overnight. It never publishes without asking.
 - **Tests it** by playing the game and simulating its economy, then reports problems with proposed fixes.
 - **Works on new and existing games.**
+
+## Requirements
+
+For the planned Roblox version: Claude Code and Roblox Studio with its MCP server.
+Blender with its MCP server is needed only to make models. Jira or GitHub only if you track tasks there.
+Setup will be guided by the plugin itself.
 
 ## Planned commands
 

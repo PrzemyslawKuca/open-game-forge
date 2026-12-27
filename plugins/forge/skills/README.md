@@ -1,7 +1,7 @@
 # Skills
 
 One folder per command: `skills/<command>/SKILL.md`, called as `/forge:<command>`.
-The command list and stages are in [docs/spec.md](../../../docs/spec.md).
+The command list and stages are in [docs/spec.md](https://github.com/PrzemyslawKuca/open-game-forge/blob/main/docs/spec.md).
 
 A skill holds the **workflow**, which is the same for every engine:
 

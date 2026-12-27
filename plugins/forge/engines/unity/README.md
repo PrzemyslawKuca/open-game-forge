@@ -2,4 +2,4 @@
 
 Status: planned. Nothing is implemented.
 
-It will follow the nine points in [../README.md](../README.md).
+It will follow the ten points in [../README.md](../README.md).

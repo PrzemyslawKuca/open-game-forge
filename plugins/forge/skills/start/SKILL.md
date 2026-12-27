@@ -58,6 +58,6 @@ Update `forge/state.md`. Then tell the user, in this order:
 | `todo` or `blocked` tasks in `plan.md` | build | `/forge:build` |
 | all tasks `done` or `dropped` | test and balance | `/forge:playtest` |
 
-Available in this version: `/forge:start`, `/forge:design` and `/forge:plan`. When the next step's command is missing, say so plainly and stop. The user can ask for help in ordinary conversation; present that as help outside the Forge workflow.
+Available in this version: `/forge:start`, `/forge:design`, `/forge:plan` and `/forge:economy` (balance, at any point after the design). When the next step's command is missing, say so plainly and stop. The user can ask for help in ordinary conversation; present that as help outside the Forge workflow.
 
 Blender is only needed to make models. When the user asks about models, read `${CLAUDE_PLUGIN_ROOT}/core/blender.md`.

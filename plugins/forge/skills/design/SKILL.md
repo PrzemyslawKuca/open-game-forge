@@ -29,7 +29,7 @@ Then look at `forge/design.md`:
 
 - **None:** interview from the beginning.
 - **Draft:** summarise what is settled and continue with the first unsettled topic, in interview order.
-- **Approved:** ask what the user wants.
+- **Approved:** if there is no `forge/style.md`, offer to write it (see [Finish](#finish)). Then ask what the user wants.
   - A small change: edit only that, after they agree to the wording.
   - A new feature: add a `## Feature: <name>` section with its own `Status: draft`, covering only the topics the feature touches, including its own first version. The rest of the design stays approved.
   - A new game design from scratch: rename the old file to `design-<date>.md` first.

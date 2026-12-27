@@ -11,6 +11,6 @@ or engine tool: that belongs in `../engines/`.
 | [tasks.md](tasks.md) | milestones, tasks and trackers |
 | [modes.md](modes.md) | supervised and automatic |
 | [taste.md](taste.md) | design judgement and consistency |
+| [reports.md](reports.md) | test and run reports |
 | [blender.md](blender.md) | Blender connection, for any engine |
 
-The test report format arrives with the commands that use it.

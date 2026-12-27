@@ -44,7 +44,7 @@ Take the first `todo` task whose dependencies are `done`, in plan order. A
 `blocked` task returns to `todo` when what blocked it is resolved.
 
 1. Set it to `doing` in the tracker and `plan.md`.
-2. Read the task, the parts of the design it names and the existing code it touches. Before anything the player sees or reads, read `forge/style.md`.
+2. Read the task, the parts of the design it names and the existing code it touches. Before anything the player sees or reads, read `forge/style.md`; for interface also `forge/hud.json` and `forge/hud.md` when they exist.
 3. Load the engine's skills and best practices for it, then build. Stay inside the task; note other problems as new proposals.
 4. **Test** every acceptance criterion by running the game as the adapter describes. Always check that the game starts, the console shows no errors from this work, and what worked before still works.
 5. Passed: set `done` and write `Last task:` to `state.md`. Save the place as the adapter describes.

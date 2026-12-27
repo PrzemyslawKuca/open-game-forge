@@ -84,6 +84,7 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 | `/forge:economy` | Simulate players and balance the economy | 2 |
 | `/forge:hud` | Design the interface for phones, tablets, computers and consoles | 2 |
 | `/forge:model` | Make models with Studio generators or Blender, or bring your own | 3 |
+| `/forge:animate` | Animate characters, objects and interface | 3 |
 | `/forge:audit` | Check security, saved data and performance | 3 |
 | `/forge:publish` | Prepare a release | 3 |
 
@@ -104,7 +105,7 @@ The commands stay the same for every engine. Only the [engine adapter](plugins/f
 - [x] Agree the scope and write the specification
 - [ ] **Stage 1:** from idea to a playable Roblox game
 - [ ] **Stage 2:** playtesting, economy and interface
-- [ ] **Stage 3:** models, audit, publishing, analytics, translations, audio
+- [ ] **Stage 3:** models, animation, audit, publishing, analytics, translations, audio
 - [ ] **Later:** Unity and Unreal Engine
 
 ## Repository layout

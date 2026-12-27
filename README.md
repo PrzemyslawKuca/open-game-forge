@@ -13,7 +13,8 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **Three commands work so far: `/forge:start`, `/forge:design` and `/forge:prototype`.**
+> OpenGameForge is in early development. **The stage 1 commands are written: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan` and `/forge:build`.**
+> Building and demos have not been tried on a real game yet.
 > The [specification](docs/spec.md) describes what is being built.
 
 ## Try it
@@ -36,7 +37,9 @@ Then run `/forge:design`. It interviews you, proposes ideas, a genre, a style an
 
 Then run `/forge:prototype` for an honest check of the idea and a small playable demo, built in an empty place.
 
-None of these commands changes your existing game.
+Then run `/forge:plan` to split the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
+
+Finally, `/forge:build` works through the tasks in your game, with your approval along the way or on its own. It never publishes.
 
 ## Why
 
@@ -71,7 +74,7 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 
 ## Commands
 
-`/forge:start`, `/forge:design` and `/forge:prototype` are available. The rest are planned.
+`/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan` and `/forge:build` are written. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|

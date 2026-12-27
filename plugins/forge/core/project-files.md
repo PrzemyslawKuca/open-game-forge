@@ -7,6 +7,7 @@ forge/
   state.md       where the project is
   game-map.md    existing games only
   design.md      written by /forge:design
+  plan.md        milestones and task index, written by /forge:plan
   references/    the user's screenshots, art and models
   tasks/         local tracker only
   reports/       test and run reports
@@ -24,11 +25,12 @@ forge/
 - Language: <language of the conversation>
 - Stage: started | designed | planned | building | done
 - Map: confirmed (existing games, once the user confirms it)
-- Mode: supervised | automatic (set by /forge:plan)
+- Mode: supervised per milestone | supervised per task | automatic (set by /forge:plan)
 - Tracker: jira | github | local (set by /forge:plan)
 - Demo place: <where /forge:prototype built>
 - Prototype: continue | change | drop
 - Last task: <last finished task>
+- Consents: <approvals given for an unattended run, with date>
 - Next: <one sentence>
 - Updated: <YYYY-MM-DD>
 ```

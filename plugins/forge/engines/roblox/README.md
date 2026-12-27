@@ -1,6 +1,6 @@
 # Roblox adapter
 
-Status: covers what `/forge:start`, `/forge:design` and `/forge:prototype` need. Other sections arrive with their commands.
+Status: covers what the stage 1 commands need. Other sections arrive with their commands.
 
 Tool names below are bare; your MCP prefix may differ.
 
@@ -90,6 +90,10 @@ Server scripts go in `ServerScriptService`, client scripts in
 `start_stop_play` to start, `get_console_output` for errors,
 `character_navigation` and the input tools to play, `screen_capture` to look, then
 stop the playtest.
+
+Make changes in Edit mode. Save with `save_place` after a finished task; it cannot
+save during a playtest and it never publishes. A script capability, asset upload or
+HTTP permission that is missing needs the user.
 
 ## Restore point
 

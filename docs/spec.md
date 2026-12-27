@@ -1,0 +1,203 @@
+# Forge: specification
+
+Status: **draft**. Nothing described here is implemented yet.
+
+Forge is a Claude Code plugin that guides a person from an idea to a playable game, and improves games that already exist. Roblox comes first; Unity and Unreal are planned (see [Engines](#10-engines)).
+
+## 1. Principles
+
+- **For beginners first.** Plain language, one question at a time, each with a recommended answer. Experienced users can accept the recommendations quickly or call single commands.
+- **One main command, many focused ones.** `/forge:start` leads the user through everything. Every other command also works on its own, for example only to make models.
+- **New and existing games.** Every command supports both.
+- **Self-contained.** No dependency on the author's personal skills or third-party skill packs. It may use the skills and best practices served by the Roblox Studio MCP, since Studio is required anyway.
+- **Language.** Skill instructions are written in English. The conversation and the game documents default to English and switch to the user's language when they write in another one.
+
+## 2. Requirements
+
+| Tool | Needed for |
+|---|---|
+| Claude Code | everything |
+| Roblox Studio with its MCP | everything |
+| Blender with its MCP | generating models. No other generator in the first version |
+| Jira or GitHub | only if chosen for task tracking |
+
+Each command checks the connections it needs before it starts. When one is missing, it walks the user through setting it up, step by step. Checks use light calls.
+
+Without Blender, a game is built from simple parts and ready-made assets. No mesh generation.
+
+## 3. Commands
+
+| Command | What it does | Main output | Stage |
+|---|---|---|---|
+| `/forge:start` | Detects where the project is and leads to the next step | project state | 1 |
+| `/forge:design` | Interview, analysis and brainstorming | game design document | 1 |
+| `/forge:plan` | Splits the design into milestones and tasks | tasks in the chosen tracker | 1 |
+| `/forge:build` | Works through the tasks | the game, progress notes | 1 |
+| `/forge:playtest` | Plays the game as a player would; looks for blockers, errors and large imbalances | test report | 2 |
+| `/forge:economy` | Simulates players and analyses the economy | charts, proposed numbers | 2 |
+| `/forge:hud` | Designs the interface for the chosen devices | HUD design and implementation | 2 |
+| `/forge:model` | Makes models in Blender and brings them into Studio | models | 3 |
+| `/forge:audit` | Security, data saving, mobile performance | audit report | 3 |
+| `/forge:publish` | Prepares the release: icon, thumbnails, description, age questionnaire, rules for paid random items | release checklist and assets | 3 |
+| `/forge:analytics` * | Compares real player data with the simulation | report | 3 |
+| `/forge:localize` * | Translates the game | translations | 3 |
+| `/forge:audio` * | Music and sound effects | audio | 3 |
+
+\* Proposed names. The features are agreed, the command names are not.
+
+## 4. Flow for a new game
+
+1. **Connection check.**
+2. **Design** (`design`): concept, then analysis, story and visual style, target devices, then brainstorming with proposed solutions. Devices default to all (phone, tablet, computer, console); the user can narrow them.
+3. **Plan** (`plan`): the user chooses the tracker and the mode.
+4. **Build** (`build`): milestone by milestone, testing after each one.
+5. **Test and balance** (`playtest`, `economy`).
+
+### Creative partner
+
+`/forge:design` does more than collect answers. It contributes ideas.
+
+- **Starting from anything:** a full concept, a vague idea, a few reference images, or nothing at all.
+- **Genre:** helps choose one. It is not limited to a fixed list: it can mix genres or propose an unusual one, and says what each choice means for scope and difficulty.
+- **Name:** proposes several names with a short reason for each. It checks for existing games with the same name where it can, without promising that a name is free to use.
+- **Design:** proposes distinct directions (visual style, characters, world, interface) so the user can compare them and combine parts.
+- **The user's material:** screenshots, concept art and 3D models set the direction. Forge describes what it reads from them (palette, shapes, mood, scale), asks the user to confirm, and keeps new content consistent with it. `/forge:model` and `/forge:hud` follow the same confirmed style.
+
+References guide the style. Forge does not copy another game's characters, assets or name.
+
+The agreed style is recorded in `design.md`, and the user's files are kept in `forge/references/`.
+
+## 5. Existing games
+
+Before changing anything, Forge:
+
+1. reads the place,
+2. writes a short **game map** (systems, scripts, economy) and asks the user to confirm it,
+3. asks the user to save a copy of the place,
+4. follows the existing structure and code style in what it adds.
+
+This is part of stage 1, inside `/forge:start`, because every later command relies on it.
+
+## 6. Tasks and project files
+
+The user chooses where tasks are tracked: **Jira**, **GitHub** or **local Markdown files**.
+
+Every task has: goal, acceptance criteria, dependencies, status and milestone.
+
+Whatever the tracker, Forge keeps a local state file so that an interrupted run can resume.
+
+Files live in the **game's** folder, not in the Forge repository:
+
+```
+<game-folder>/forge/
+  design.md      game design document
+  references/    screenshots, art and models from the user
+  game-map.md    existing games only
+  state.md       current stage, mode, last finished task
+  tasks/         local tracker only
+  reports/       test, economy, audit and morning reports
+```
+
+Game code lives in Roblox Studio and is edited through the MCP. Consequence: no git history of the code.
+
+## 7. Modes
+
+The user chooses one:
+
+- **Supervised:** Forge stops for acceptance as work progresses.
+- **Automatic:** Forge continues across milestones without stopping, for example overnight, so the game can be tested in Studio in the morning.
+
+In automatic mode:
+
+- A blocked task, or one that needs the user's taste, is set aside with a note. Work continues on independent tasks.
+- Bugs and blockers are fixed automatically.
+- Balance and visual changes are only proposed, and listed in the morning report.
+
+### Never without asking, in any mode
+
+- Publish the game. **Automatic mode never publishes.**
+- Spend Robux or create paid items.
+- Upload assets to the Roblox account.
+- Delete existing objects.
+
+### Preflight checklist (before an unattended run)
+
+- Studio (and Blender, if needed) connected.
+- Permissions granted, so the run does not stop on a prompt.
+- Computer will not go to sleep.
+- Copy of the place saved.
+- One-time consents for the whole run, such as asset upload. Without consent, the task that needs it is set aside.
+
+State is saved after every task. After an interruption (disconnect, usage limit, restart) the run resumes where it stopped.
+
+### Morning report
+
+What was done, what was set aside and why, proposals awaiting a decision, and how to test the result.
+
+## 8. Testing
+
+Every test ends with a **short report** in one format:
+
+| Result | Evidence | Problem | Proposed fix |
+|---|---|---|---|
+
+- **Playtest** runs after each milestone and on demand. Forge starts the game, moves the character, uses the interface and takes screenshots. It also checks the first five minutes: does a new player know what to do and get a reward quickly?
+- **Economy:** Forge proposes targets for the genre (for example time to first upgrade), the user approves them, and a simulation compares them with several player types: casual, regular, grinder, paying. Changes are applied only after acceptance.
+- **Audit:** exploitable server calls, loss of saved progress, performance on weak phones.
+
+**Limit:** a live playtest cannot play through many hours of progression or judge whether the game is fun. Live play finds blockers and errors; simulation finds long-term imbalances.
+
+## 9. Stages
+
+| Stage | Scope | Done when |
+|---|---|---|
+| 1 | `start`, `design`, `plan`, `build`, existing-game map, both modes | A new small test game (a simple collecting simulator) goes from idea to playable, including one unattended run |
+| 2 | `playtest`, `economy`, `hud` | The test game gets reports with proposed fixes, and its HUD works on the chosen devices |
+| 3 | `model`, `audit`, `publish`, `analytics`, `localize`, `audio` | Each command completes its task on the test game |
+
+Each stage is also tried on a **copy** of an existing game.
+
+Out of scope for now: Rojo, Unity and Unreal implementations, other 3D tools.
+
+## 10. Engines
+
+The same commands work for every engine.
+
+| Part | Holds | Location |
+|---|---|---|
+| Skills | the workflow of each command | `plugins/forge/skills/` |
+| Core | shared rules: modes, consents, tasks, reports | `plugins/forge/core/` |
+| Engine adapters | tools, APIs and checks of one engine | `plugins/forge/engines/<engine>/` |
+
+`/forge:start` detects the engine of an existing project, or asks for a new one. While only Roblox is implemented, it does not offer the others.
+
+Sections 2 to 8 describe the Roblox behaviour where they name Studio, places or Robux. The general rules (for example: never publish without asking) apply to every engine.
+
+## 11. Verification
+
+### Checked on 2026-12-27 (documentation and tool descriptions, not yet tried in a run)
+
+**Unattended run**
+
+- The run uses an interactive Claude Code session in **auto** permission mode, kept going by `/goal` with a completion condition and a turn or time bound. ([goal](https://code.claude.com/docs/en/goal), [permission modes](https://code.claude.com/docs/en/permission-modes))
+- Auto mode cannot be turned on from a project's settings files, and nothing read says a plugin can turn it on. So the preflight checklist asks the user to switch it on and to start the goal.
+- Auto mode can still stop: explicit ask rules and some questions prompt in any mode, and repeated blocked actions can pause it. Forge must set aside a blocked task instead of retrying it.
+- The goal docs say an interactive session that is waiting for a usage limit to reset resumes the goal afterwards. How that waiting is set up was not read.
+- Headless `claude -p` is not the first choice: whether it waits out a usage limit is not confirmed. MCP servers that only the desktop app provides may be missing there.
+
+**Safe copy of a place**
+
+- The Roblox Studio MCP has `save_place`, which saves like Ctrl+S and never publishes. A place from Roblox gets a new version in its version history, which serves as the restore point. A local file is overwritten, so Forge copies the file first.
+- It cannot save while a playtest is running, and a place never saved before needs the user.
+
+**Jira**
+
+- An Atlassian connector exists (`https://mcp.atlassian.com/v2/mcp`) but has not been tried yet. The setup guide walks the user through connecting it.
+
+### Still open
+
+- A real trial run: how long it lasts, what stops it, resume after a usage limit.
+- How to keep the computer awake.
+- How models get from Blender into Studio. It likely goes through an Open Cloud upload, which needs credentials and upload consent.
+- What a playtest can really do through the MCP, especially touch and gamepad input.
+- Where analytics data can be read from.

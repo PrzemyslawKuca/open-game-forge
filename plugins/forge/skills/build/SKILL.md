@@ -13,6 +13,7 @@ This command changes the user's game. Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/tasks.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/modes.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/reports.md`
+- `${CLAUDE_PLUGIN_ROOT}/core/taste.md`
 - `${CLAUDE_PLUGIN_ROOT}/engines/roblox/README.md`
 
 ## 1. Ready to build
@@ -43,7 +44,7 @@ Take the first `todo` task whose dependencies are `done`, in plan order. A
 `blocked` task returns to `todo` when what blocked it is resolved.
 
 1. Set it to `doing` in the tracker and `plan.md`.
-2. Read the task, the parts of the design it names and the existing code it touches.
+2. Read the task, the parts of the design it names and the existing code it touches. Before anything the player sees or reads, read `forge/style.md`.
 3. Load the engine's skills and best practices for it, then build. Stay inside the task; note other problems as new proposals.
 4. **Test** every acceptance criterion by running the game as the adapter describes. Always check that the game starts, the console shows no errors from this work, and what worked before still works.
 5. Passed: set `done` and write `Last task:` to `state.md`. Save the place as the adapter describes.
@@ -58,7 +59,8 @@ In automatic mode, do not stop to ask. Proceed on independent tasks.
 ## 4. Checkpoints
 
 After each milestone, and after each task if the mode says so: play through the
-milestone's "Playable after it", then write the test report.
+milestone's "Playable after it", compare screenshots with `forge/style.md`, then
+write the test report.
 
 - **Supervised:** tell the user how to try it, and wait. Their feedback becomes changes or new tasks before going on.
 - **Automatic:** continue.

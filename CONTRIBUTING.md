@@ -13,6 +13,12 @@ Thank you for helping. The project is in early development, so feedback on the
   claude plugin validate . && claude plugin validate plugins/forge
   ```
 
+- If you touched the economy simulator, run its tests:
+
+  ```bash
+  python3 -m unittest discover -s tests
+  ```
+
 ## Writing skills
 
 - Workflow goes in `skills/`, shared rules in `core/`, engine details in `engines/`.

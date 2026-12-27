@@ -7,6 +7,8 @@ forge/
   state.md       where the project is
   game-map.md    existing games only
   design.md      written by /forge:design
+  style.md       style guide, read before making anything visible (see taste.md)
+  economy.json   the economy model, written by /forge:economy
   plan.md        milestones and task index, written by /forge:plan
   references/    the user's screenshots, art and models
   tasks/         local tracker only

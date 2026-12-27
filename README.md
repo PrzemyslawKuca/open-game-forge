@@ -13,7 +13,7 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **The stage 1 commands are written: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan` and `/forge:build`.**
+> OpenGameForge is in early development. **Written so far: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build` and `/forge:economy`.**
 > Building and demos have not been tried on a real game yet.
 > The [specification](docs/spec.md) describes what is being built.
 
@@ -40,6 +40,8 @@ Then run `/forge:prototype` for an honest check of the idea and a small playable
 Then run `/forge:plan` to split the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
 
 Finally, `/forge:build` works through the tasks in your game, with your approval along the way or on its own. It never publishes.
+
+At any point after the design, run `/forge:economy` to simulate a crowd of players and find where they get too many or too few resources. The simulation runs on your computer, so a hundred players cost no more tokens than one. It needs Python 3.
 
 ## Why
 
@@ -68,13 +70,13 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 ## Requirements
 
-Claude Code and Roblox Studio with its MCP server.
+Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy`.
 Blender with its MCP server is optional. Jira or GitHub only if you track tasks there.
 `/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
 
 ## Commands
 
-`/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan` and `/forge:build` are written. The rest are planned.
+`/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build` and `/forge:economy` are written. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|
@@ -87,6 +89,7 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 | `/forge:economy` | Simulate players and balance the economy | 2 |
 | `/forge:hud` | Design the interface for phones, tablets, computers and consoles | 2 |
 | `/forge:model` | Make models with Studio generators or Blender, or bring your own | 3 |
+| `/forge:animate` | Animate characters, objects and interface | 3 |
 | `/forge:audit` | Check security, saved data and performance | 3 |
 | `/forge:publish` | Prepare a release | 3 |
 
@@ -107,7 +110,7 @@ The commands stay the same for every engine. Only the [engine adapter](plugins/f
 - [x] Agree the scope and write the specification
 - [ ] **Stage 1:** from idea to a playable Roblox game
 - [ ] **Stage 2:** playtesting, economy and interface
-- [ ] **Stage 3:** models, audit, publishing, analytics, translations, audio
+- [ ] **Stage 3:** models, animation, audit, publishing, analytics, translations, audio
 - [ ] **Later:** Unity and Unreal Engine
 
 ## Repository layout

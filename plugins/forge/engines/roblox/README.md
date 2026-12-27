@@ -1,6 +1,6 @@
 # Roblox adapter
 
-Status: covers what `/forge:start` needs. Other sections arrive with their commands.
+Status: covers what `/forge:start` and `/forge:design` need. Other sections arrive with their commands.
 
 Tool names below are bare; your MCP prefix may differ.
 
@@ -46,6 +46,12 @@ claude mcp add --scope user Roblox_Studio -- cmd.exe /c "%LOCALAPPDATA%\Roblox\m
 ```
 
 A green indicator under **Enable Studio as MCP server** shows a client is connected.
+
+## Design facts
+
+Before stating what Roblox supports on a device, or what it allows a game to sell,
+call `get_best_practices` and load the fitting skill from `list_roblox_skills`.
+If you cannot, say the point is unverified.
 
 ## Reading a project
 

@@ -13,7 +13,7 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **One command works so far: `/forge:start`.**
+> OpenGameForge is in early development. **Two commands work so far: `/forge:start` and `/forge:design`.**
 > The [specification](docs/spec.md) describes what is being built.
 
 ## Try it
@@ -30,7 +30,11 @@ Then open Claude Code in the folder of your game, pointing it at the plugin:
 claude --plugin-dir /path/to/open-game-forge/plugins/forge
 ```
 
-and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works. It does not change your game.
+and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works.
+
+Then run `/forge:design`. It interviews you, proposes ideas, a genre, a style and a name, can work from your pictures, and saves the result as `forge/design.md`.
+
+Neither command changes your game.
 
 ## Why
 
@@ -65,7 +69,7 @@ Blender with its MCP server is needed only to make models. Jira or GitHub only i
 
 ## Commands
 
-Only `/forge:start` is available. The rest are planned.
+`/forge:start` and `/forge:design` are available. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|

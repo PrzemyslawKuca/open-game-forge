@@ -13,7 +13,7 @@ Thank you for helping. The project is in early development, so feedback on the
   claude plugin validate . && claude plugin validate plugins/forge
   ```
 
-- If you touched the economy simulator, run its tests:
+- If you touched a Python script, run the tests:
 
   ```bash
   python3 -m unittest discover -s tests

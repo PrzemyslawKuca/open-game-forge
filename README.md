@@ -13,7 +13,7 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **Four commands work so far: `/forge:start`, `/forge:design`, `/forge:plan` and `/forge:economy`.**
+> OpenGameForge is in early development. **Five commands work so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy` and `/forge:hud`.**
 > The [specification](docs/spec.md) describes what is being built.
 
 ## Try it
@@ -37,6 +37,8 @@ Then run `/forge:design`. It interviews you, proposes ideas, a genre, a style an
 Then run `/forge:plan` to split the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
 
 Run `/forge:economy` to simulate a crowd of players and find where they get too many or too few resources. The simulation runs on your computer, so a hundred players cost no more tokens than one. It needs Python 3.
+
+Run `/forge:hud` to design the interface and compare mockups for phone, tablet, computer and console.
 
 None of these commands changes your game.
 
@@ -67,13 +69,13 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 ## Requirements
 
-Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy`.
+Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy` and `/forge:hud`.
 Blender with its MCP server is optional. Jira or GitHub only if you track tasks there.
 `/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
 
 ## Commands
 
-`/forge:start`, `/forge:design`, `/forge:plan` and `/forge:economy` are available. The rest are planned.
+`/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy` and `/forge:hud` are available. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|

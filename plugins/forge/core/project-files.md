@@ -9,6 +9,7 @@ forge/
   design.md      written by /forge:design
   style.md       style guide, read before making anything visible (see taste.md)
   economy.json   the economy model, written by /forge:economy
+  hud.json       interface layout, written by /forge:hud, explained in hud.md
   plan.md        milestones and task index, written by /forge:plan
   references/    the user's screenshots, art and models
   tasks/         local tracker only

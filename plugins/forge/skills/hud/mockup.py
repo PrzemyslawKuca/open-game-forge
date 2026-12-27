@@ -66,8 +66,11 @@ def load(data):
                 unknown = set(variant) - FIELDS
                 if unknown:
                     raise LayoutError(f"{ident}: unknown field '{sorted(unknown)[0]}'")
-                if variant.get("kind") not in ("button", "info"):
-                    raise LayoutError(f"{ident}: 'kind' must be button or info")
+                if variant.get("kind") not in ("button", "info", "panel"):
+                    raise LayoutError(f"{ident}: 'kind' must be button, info or panel")
+                text_size = variant.get("text_size", 16)
+                if not isinstance(text_size, (int, float)) or isinstance(text_size, bool) or text_size <= 0:
+                    raise LayoutError(f"{ident}.text_size must be a positive number")
                 if variant.get("anchor") not in ANCHORS:
                     raise LayoutError(f"{ident}: unknown 'anchor'")
                 _pair(variant.get("size"), f"{ident}.size", positive=True)
@@ -95,6 +98,11 @@ def _overlap(a, b):
     return a[0] < b[0] + b[2] and b[0] < a[0] + a[2] and a[1] < b[1] + b[3] and b[1] < a[1] + a[3]
 
 
+def _inside(inner, outer):
+    return (outer[0] <= inner[0] and outer[1] <= inner[1]
+            and inner[0] + inner[2] <= outer[0] + outer[2] and inner[1] + inner[3] <= outer[1] + outer[3])
+
+
 def check(screens):
     findings = []
     for screen, elements in screens.items():
@@ -104,6 +112,7 @@ def check(screens):
             def add(element, problem):
                 findings.append({"screen": screen, "device": device, "element": element, "problem": problem})
 
+            menu = any(p["kind"] == "panel" for p in placed)  # a menu hides movement controls
             for index, item in enumerate(placed):
                 ident, (x, y, w, h) = item["id"], item["box"]
                 if x < 0 or y < 0 or x + w > width or y + h > height:
@@ -112,13 +121,17 @@ def check(screens):
                                               or x + w > width * (1 - TV_MARGIN) or y + h > height * (1 - TV_MARGIN)):
                     add(ident, "outside the TV-safe area")
                 for name, area in reserved.items():
-                    if _overlap(item["box"], area):
+                    if (not menu or name == "Roblox top bar") and _overlap(item["box"], area):
                         add(ident, f"covers the {name}")
                 for other in placed[index + 1:]:
-                    if _overlap(item["box"], other["box"]):
+                    held = (item["kind"] == "panel" and _inside(other["box"], item["box"])
+                            or other["kind"] == "panel" and _inside(item["box"], other["box"]))
+                    if _overlap(item["box"], other["box"]) and not held:
                         add(ident, f"overlaps {other['id']}")
                 if item["kind"] == "button" and device in TOUCH and min(w, h) < MIN_TOUCH:
                     add(ident, f"too small to tap ({min(w, h)} < {MIN_TOUCH})")
+                if len(str(item.get("label", ""))) * item.get("text_size", 16) * 0.55 > w:
+                    add(ident, "label may not fit")
                 if item.get("label") and item.get("text_size", 16) < MIN_TEXT[device]:
                     add(ident, f"text too small ({item.get('text_size', 16)} < {MIN_TEXT[device]})")
     return findings
@@ -126,7 +139,7 @@ def check(screens):
 
 def draw(elements, device, title):
     width, height, reserved = DEVICES[device]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" font-family="sans-serif">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" font-family="sans-serif">',
            f'<rect width="{width}" height="{height}" fill="#2b2f38"/>']
     for name, (x, y, w, h) in reserved.items():
         out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#ffffff" opacity="0.08"/>'
@@ -134,12 +147,14 @@ def draw(elements, device, title):
     if device == "console":
         mx, my = width * TV_MARGIN, height * TV_MARGIN
         out.append(f'<rect x="{mx}" y="{my}" width="{width - 2 * mx}" height="{height - 2 * my}" fill="none" stroke="#aab" stroke-dasharray="8"/>')
-    for item in filter(None, (place(e, device) for e in elements)):
+    shown = [p for p in (place(e, device) for e in elements) if p]
+    for item in sorted(shown, key=lambda p: p["kind"] != "panel"):  # panels behind their contents
         x, y, w, h = item["box"]
         size = item.get("text_size", 16)
-        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(w, h) * 0.25}" '
+        label_y = y + size * 1.4 if item["kind"] == "panel" else y + h / 2 + size * 0.35
+        out.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{min(min(w, h) * 0.25, 24)}" '
                    f'fill="{escape(str(item.get("color", "#3a86ff")))}" opacity="{1 if item["kind"] == "button" else 0.75}"/>'
-                   f'<text x="{x + w / 2}" y="{y + h / 2 + size * 0.35}" fill="{escape(str(item.get("text_color", "#fff")))}" font-size="{size}" text-anchor="middle">{escape(str(item.get("label", "")))}</text>')
+                   f'<text x="{x + w / 2}" y="{label_y}" fill="{escape(str(item.get("text_color", "#fff")))}" font-size="{size}" text-anchor="middle">{escape(str(item.get("label", "")))}</text>')
     out.append(f'<text x="{width - 12}" y="20" fill="#aab" font-size="14" text-anchor="end">{escape(title)}</text></svg>')
     return "\n".join(out)
 

@@ -47,6 +47,16 @@ class MockupTest(unittest.TestCase):
     def test_tv_safe_area(self):
         self.assertIn("outside the TV-safe area", problems(element(offset=[10, 0]), device="console"))
 
+    def test_a_menu_panel_holds_its_contents(self):
+        panel = element(id="window", kind="panel", label="Shop", anchor="center", offset=[0, 0], size=[600, 260])
+        buy = element(id="buy", anchor="center", offset=[0, 0])
+        self.assertEqual(set(), problems(panel, buy, device="phone"))
+        outside = element(id="buy", anchor="center", offset=[300, 0])
+        self.assertIn("overlaps buy", problems(panel, outside, device="phone"))
+
+    def test_long_labels(self):
+        self.assertIn("label may not fit", problems(element(label="x" * 40)))
+
     def test_per_device_override_and_device_list(self):
         small = element(per_device={"phone": {"size": [30, 30]}}, devices=["phone"])
         self.assertIsNone(mockup.place(small, "computer"))
@@ -58,7 +68,9 @@ class MockupTest(unittest.TestCase):
                     {"screens": {"play": [element(anchor="middle")]}},
                     {"screens": {"play": [element(sise=[1, 1])]}},
                     {"screens": {"play": [element(size=[0, 10])]}},
-                    {"screens": {"play": [element(devices=["watch"])]}}):
+                    {"screens": {"play": [element(devices=["watch"])]}},
+                    {"screens": {"play": [element(text_size="24")]}},
+                    {"screens": {"play": [element(per_device={"phone": {"text_size": 0}})]}}):
             with self.assertRaises(mockup.LayoutError):
                 mockup.load(bad)
 

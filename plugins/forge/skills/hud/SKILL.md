@@ -14,7 +14,8 @@ Read these first:
 - [layout.md](layout.md), the format of a layout.
 - **Interface and devices** in `${CLAUDE_PLUGIN_ROOT}/engines/roblox/README.md`.
 
-This command writes only in `forge/`. It does not change the game.
+This command writes only in `forge/`. It does not change the game. Without
+`forge/state.md`, ask whether this folder is the game folder before creating anything.
 
 ## 1. What the screen must do
 
@@ -48,8 +49,11 @@ not a test on a device.
 
 ## 3. Hand over
 
-Once approved, write `forge/hud.md`: screens, what each shows, behaviour on each
-input type, feedback on press. If there is a plan, add tasks the way
+Once approved, leave one arrangement per screen in `hud.json`: remove the rejected
+ones, give the chosen one the plain screen name and draw again with an empty
+`forge/reports/hud`. Then write `forge/hud.md`: screens, what each shows,
+behaviour on each input type, feedback on press, and which menus hide the movement
+controls. If there is a plan, add tasks the way
 `${CLAUDE_PLUGIN_ROOT}/core/tasks.md` describes, with the criterion "matches
 `forge/hud.json` in Studio's device emulator". Building is the job of
 `/forge:build`; if it is not available, say so.

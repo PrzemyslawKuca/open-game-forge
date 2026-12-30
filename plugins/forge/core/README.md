@@ -10,6 +10,7 @@ or engine tool: that belongs in `../engines/`.
 | [project-files.md](project-files.md) | files in the game folder |
 | [tasks.md](tasks.md) | milestones, tasks and trackers |
 | [modes.md](modes.md) | supervised and automatic |
+| [changing-the-game.md](changing-the-game.md) | guards for every command that changes the game |
 | [taste.md](taste.md) | design judgement and consistency |
 | [reports.md](reports.md) | test and run reports |
 | [blender.md](blender.md) | Blender connection, for any engine |

@@ -105,4 +105,5 @@ user agreed to, and check a new feature against it.
 
 Then set the status to approved and remove the `(suggestion)` marks. In
 `state.md` set the next step, and set `Stage: designed` only if the stage was
-`started`: never move a project back. Point the user to `/forge:plan` and stop.
+`started`: never move a project back. Offer `/forge:prototype` to try the idea, or
+`/forge:plan` to plan the work, and stop.

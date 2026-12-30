@@ -13,8 +13,8 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **Five commands work so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy` and `/forge:hud`.**
-> `/forge:playtest` is written but has not been tried on a real game yet.
+> OpenGameForge is in early development. **Written so far: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud`.**
+> `prototype`, `build` and `playtest` have not been tried on a real game yet. Try them on a copy first.
 > The [specification](docs/spec.md) describes what is being built.
 
 ## Try it
@@ -35,15 +35,19 @@ and run `/forge:start`. It connects to Studio, records your project in a `forge/
 
 Then run `/forge:design`. It interviews you, proposes ideas, a genre, a style and a name, can work from your pictures, and saves the result as `forge/design.md`.
 
+Then run `/forge:prototype` for an honest check of the idea and a small playable demo, built in an empty place.
+
 Then run `/forge:plan` to split the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
 
-Run `/forge:economy` to simulate a crowd of players and find where they get too many or too few resources. The simulation runs on your computer, so a hundred players cost no more tokens than one. It needs Python 3.
+Finally, `/forge:build` works through the tasks in your game, with your approval along the way or on its own. It never publishes.
+
+At any point after the design, run `/forge:economy` to simulate a crowd of players and find where they get too many or too few resources. The simulation runs on your computer, so a hundred players cost no more tokens than one. It needs Python 3.
 
 Run `/forge:hud` to design the interface and compare mockups for phone, tablet, computer and console.
 
 Run `/forge:playtest` to have Claude play the game as a new player and report what blocks or confuses them.
 
-None of these commands changes your game. A playtest can write to your game's saved data, so it asks first.
+`prototype` builds only in an empty place and `build` changes your game; the other commands do not change it. Playing a game can write to its saved data, so Forge asks about that first.
 
 ## Why
 
@@ -78,7 +82,7 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 
 ## Commands
 
-`/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy` and `/forge:hud` are available; `/forge:playtest` is written but untried. The rest are planned.
+`/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud` are written; `prototype`, `build` and `playtest` are untried. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|

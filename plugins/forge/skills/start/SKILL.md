@@ -54,10 +54,11 @@ Update `forge/state.md`. Then tell the user, in this order:
 | State | Next step | Command |
 |---|---|---|
 | no `design.md`, or one with `Status: draft` | shape the game idea | `/forge:design` |
+| approved design of a new game, no `Prototype` verdict and no `plan.md` | try the idea (optional) | `/forge:prototype` |
 | no `plan.md`, or an approved feature it does not cover | plan the tasks | `/forge:plan` |
 | `todo` or `blocked` tasks in `plan.md` | build | `/forge:build` |
 | all tasks `done` or `dropped` | test and balance | `/forge:playtest` |
 
-Available in this version: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy`, `/forge:hud` and `/forge:playtest` (`economy` and `hud` at any point after the design). When the next step's command is missing, say so plainly and stop. The user can ask for help in ordinary conversation; present that as help outside the Forge workflow.
+Available in this version: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud` (the last two, balance and interface, at any point after the design). When the next step's command is missing, say so plainly and stop. The user can ask for help in ordinary conversation; present that as help outside the Forge workflow.
 
 Blender is only needed to make models. When the user asks about models, read `${CLAUDE_PLUGIN_ROOT}/core/blender.md`.

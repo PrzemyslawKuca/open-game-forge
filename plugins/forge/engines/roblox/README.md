@@ -1,6 +1,6 @@
 # Roblox adapter
 
-Status: covers what `/forge:start` and `/forge:design` need. Other sections arrive with their commands.
+Status: covers what the stage 1 commands need. Other sections arrive with their commands.
 
 Tool names below are bare; your MCP prefix may differ.
 
@@ -81,7 +81,7 @@ Load the fitting skills from `list_roblox_skills` first (debugging, device simul
 | read values | `execute_luau` on `Server` or `Client`; writes only as the command allows |
 
 In a playtest, `execute_luau` targets only `Server` or `Client`. `Edit` stays
-available during Play and its changes are kept, so this command never uses it.
+available during Play and its changes are kept, so never use it while playing.
 
 - **Saved data:** by default Studio cannot reach data stores. With **Enable Studio Access to API Services** (File > Experience Settings > Security) a playtest uses the live game's data ([data stores](https://create.roblox.com/docs/en-us/cloud-services/data-stores)). Ask the user whether it is on. On: the tester may not be a new player, and anything changed can be saved; suggest a separate test copy. Off: saving fails and progress cannot be checked.
 - **Purchases:** what a Studio purchase prompt charges or grants is not verified here. Do not confirm one without approval.
@@ -101,11 +101,43 @@ list anything you did not cover under **Not examined** in the map.
 
 Read the whole of each script that owns money, saved data or purchases.
 
+## Demo place
+
+The user opens it: **File** > **New** > **Baseplate**. Do not close or replace the
+place they have open; Studio can have both.
+
+Call `list_roblox_studios` and pick the new one. It passes the check when it is in
+Edit mode and `script_grep` and `search_game_tree` show only the template's
+content. If it holds anything else, show what and ask. Pass its `studio_id` on
+every call, so nothing reaches another open place.
+
+Record it in `state.md` as `Demo place:`. `Project:` stays the real game.
+
+## Building
+
+Load the fitting skills from `list_roblox_skills` and call `get_best_practices`
+before writing code. Use `multi_edit` for scripts and `execute_luau` for parts.
+Server scripts go in `ServerScriptService`, client scripts in
+`StarterPlayer.StarterPlayerScripts`, interface in `StarterGui`.
+
+## Running
+
+`start_stop_play` to start, `get_console_output` for errors,
+`character_navigation` and the input tools to play, `screen_capture` to look, then
+stop the playtest.
+
+**Playtesting** below applies to every Play, including its limits on saved data,
+purchases and `Edit`.
+
+Make changes in Edit mode, never while playing. Save with `save_place` after a finished task; it cannot
+save during a playtest and it never publishes. A script capability, asset upload or
+HTTP permission that is missing needs the user.
+
 ## Restore point
 
 Run this before the first change to a game, not before reading it. Ask the user
 first: saving also keeps their own unsaved edits.
 
 - **Place from Roblox:** `save_place`. It never publishes, and adds a version to the place's version history.
-- **Local file:** copy the file, then work.
+- **Local file:** ask the user to save it in Studio, then copy the file and work.
 - **Cannot save** (playtest running, never saved): tell the user what to do and wait.

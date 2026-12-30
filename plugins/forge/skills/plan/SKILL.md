@@ -66,4 +66,4 @@ Write `plan.md` and the tasks in the tracker. In `state.md` set `Tracker`, `Mode
 the next step, and `Stage: planned` (also when new tasks reopen a `done` project;
 leave `building` as it is).
 
-Building (`/forge:build`) is not available in this version: say so plainly.
+Point the user to `/forge:build` and stop.

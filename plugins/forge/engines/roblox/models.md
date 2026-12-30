@@ -11,7 +11,7 @@
 - One mesh holds at most 20,000 triangles ([specifications](https://create.roblox.com/docs/en-us/art/modeling/specifications.md)).
 - Long generations: pass `async`, then `wait_job_finished`; it can return while the job is still running, so call it again.
 - `generate_texture` replaces the model's look in place: duplicate the model first.
-- **Store assets can carry scripts.** Insert into `ServerStorage`, list every script in it, show the user, and only then move it into the world or press Play.
+- **Store assets can carry scripts.** Insert into `ServerStorage` and read every script in it before moving it into the world or pressing Play. Tell the user in plain words what they do. Flag `require` with a number, `loadstring`, `getfenv`, web requests and hidden or unreadable code; recommend removing the script or the asset. In an automatic run, set the task aside.
 - An asset owned by someone other than the game's owner needs the user's yes, naming both.
 
 ## Uploading
@@ -20,5 +20,3 @@ Needs the user's approval, naming each file. `open_cloud_invoke` with
 `POST /assets/v1/assets` and the file; the creator is the game's owner (user or
 group, see `context` from `search_asset`). Poll the operation for the asset ID.
 Never ask for an API key; if a scope is missing, the user grants it in Studio.
-Every other `open_cloud_invoke` call in Forge is a `GET`: other methods can change
-live settings or create paid items.

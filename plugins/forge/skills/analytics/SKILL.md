@@ -20,6 +20,9 @@ to add event recording for later.
 
 ## 2. Get it
 
+Do **Connection** from the adapter first and check the game is the one in
+`state.md`, so the numbers are its own.
+
 Read it as the adapter describes, or ask the user for numbers or screenshots from
 their dashboard. Never invent or fill in a figure. Keep no data about individual
 players in `forge/`.

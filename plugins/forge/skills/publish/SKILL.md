@@ -1,6 +1,6 @@
 ---
 name: publish
-description: Prepare a game for release: check it is ready, draft the name, description, icon, thumbnails and questionnaire answers, and give the user the steps. Use when the user wants to publish, release or launch the game.
+description: "Prepare a game for release: check it is ready, draft the name, description, icon, thumbnails and questionnaire answers, and give the user the steps. Use when the user wants to publish, release or launch the game."
 ---
 
 # Forge: publish

@@ -62,6 +62,13 @@ claude mcp add --scope user Roblox_Studio -- cmd.exe /c "%LOCALAPPDATA%\Roblox\m
 
 A green indicator under **Enable Studio as MCP server** shows a client is connected.
 
+## Web API
+
+`open_cloud_invoke` acts on the user's live account. Forge sends only `GET`. The
+two exceptions: an asset upload the user approved ([models.md](models.md),
+Uploading), and the analytics query, a `POST` that only reads. Other methods can
+change live settings or create paid items. Never ask for an API key.
+
 ## Design facts
 
 Before stating what Roblox supports on a device, or what it allows a game to sell,

@@ -21,9 +21,13 @@ Ask which languages. Find every text the player reads: interface, prompts,
 messages from scripts. Text built by joining pieces needs a placeholder entry
 instead; list those as changes to the game.
 
+An existing game may already have a table. Ask the user to download it first and
+put it in `forge/`; never guess that there is none.
+
 ## 2. Translate
 
-Write `forge/localization.csv` in the adapter's format. Keep names, placeholders
+Start from the downloaded table and add only what is missing: keep every existing
+row and translation unless the user asks to change it. Write `forge/localization.csv` in the adapter's format. Keep names, placeholders
 and the voice from `style.md`; give `Context` where a word is ambiguous.
 
 Say plainly that these translations have not been reviewed by a native speaker.

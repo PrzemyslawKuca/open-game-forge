@@ -1,6 +1,6 @@
 ---
 name: model
-description: Make, import or find 3D models and bring them into the game in its agreed style: from the user's files, engine generators, Blender or the asset store. Use when the user wants a model, character, prop, building or pet, or wants their own model added.
+description: "Make, import or find 3D models and bring them into the game in its agreed style: from the user's files, engine generators, Blender or the asset store. Use when the user wants a model, character, prop, building or pet, or wants their own model added."
 ---
 
 # Forge: model
@@ -24,9 +24,13 @@ come first; otherwise recommend one source and say why.
 
 ## 2. Make one, then the rest
 
+Do **Before the first change** in `changing-the-game.md` first: placing a model
+already changes the game.
+
 Make one model, put it beside what exists, and show a screenshot against the style
 guide: shapes, colours, scale. Get the user's yes before making a set. In an
-automatic run, leave unapproved looks as proposals in the report.
+automatic run, do not save an unapproved look into the game: remove it, keep the
+screenshot and propose it in the report.
 
 ## 3. Bring it in
 

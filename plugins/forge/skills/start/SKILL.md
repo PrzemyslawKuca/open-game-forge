@@ -60,6 +60,7 @@ Update `forge/state.md`. Then tell the user, in this order:
 | all tasks `done` or `dropped`, no playtest report | test and balance | `/forge:playtest` |
 | playtest done, no `Audit:` | check security, saving and performance | `/forge:audit` |
 | audit done, no `Publish:` | prepare the release | `/forge:publish` |
+| `Publish: prepared` | finish the release with the checklist in `forge/release/` | `/forge:publish` |
 | `Publish: done` | see how players behave | `/forge:analytics` |
 
 Also available when the user asks, at any point after the design: `/forge:economy` (balance), `/forge:hud` (interface), `/forge:model`, `/forge:animate`, `/forge:audio` and `/forge:localize`. Present work outside these commands as help outside the Forge workflow.

@@ -1,6 +1,6 @@
 ---
 name: audio
-description: Add music and sound effects that fit the game's style: find them in the asset store or use the user's files. Use when the user wants sound, music, or says the game feels quiet or flat.
+description: "Add music and sound effects that fit the game's style: find them in the asset store or use the user's files. Use when the user wants sound, music, or says the game feels quiet or flat."
 ---
 
 # Forge: audio

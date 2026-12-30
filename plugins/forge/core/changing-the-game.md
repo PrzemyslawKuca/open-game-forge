@@ -11,7 +11,7 @@ Read before any command changes the game. `safety.md` still applies.
 
 ## While changing
 
-- Before editing a script, save its current source under `forge/reports/undo/<task or date>/`, and note every object you add or change. Replace nothing without keeping the original.
+- Before editing a script, save its current source under `forge/reports/undo/<task or date>-<n>/`, and note every object you add or change. Replace nothing without keeping the original, and never overwrite an earlier copy: it holds the true original.
 - Change only while the game is not running.
 - Stay inside what was asked; note other problems as proposals.
 

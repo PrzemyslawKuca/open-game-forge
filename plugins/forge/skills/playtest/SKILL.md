@@ -81,6 +81,7 @@ real phones and controllers, and whether the game is fun. For long-term balance,
 suggest `/forge:economy`.
 
 Offer to turn the proposed fixes into tasks, as `${CLAUDE_PLUGIN_ROOT}/core/tasks.md`
-describes. In an automatic run, add blockers and errors as tasks for `/forge:build`
-without asking; balance and look stay proposals. In `state.md` record the report's
+describes. In an automatic run, add blockers and errors to a local plan without asking;
+an external tracker still needs the approval `tasks.md` requires, so list them in
+the report instead. Balance and look stay proposals. In `state.md` record the report's
 path and the next step.

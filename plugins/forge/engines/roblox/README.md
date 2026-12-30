@@ -67,6 +67,27 @@ Sources: [adaptive design](https://create.roblox.com/docs/en-us/production/publi
 
 Verify with Studio's device and controller emulators.
 
+## Playtesting
+
+Load the fitting skills from `list_roblox_skills` first (debugging, device simulator).
+
+| Need | Tool |
+|---|---|
+| start and stop | `start_stop_play`; `get_studio_state` for the current mode |
+| move | `character_navigation`, to a position or instance |
+| press and click | `user_keyboard_input`, `user_mouse_input` |
+| see | `screen_capture` on `Client` |
+| errors | `get_console_output` |
+| read values | `execute_luau` on `Server` or `Client`; writes only as the command allows |
+
+In a playtest, `execute_luau` targets only `Server` or `Client`. `Edit` stays
+available during Play and its changes are kept, so this command never uses it.
+
+- **Saved data:** by default Studio cannot reach data stores. With **Enable Studio Access to API Services** (File > Experience Settings > Security) a playtest uses the live game's data ([data stores](https://create.roblox.com/docs/en-us/cloud-services/data-stores)). Ask the user whether it is on. On: the tester may not be a new player, and anything changed can be saved; suggest a separate test copy. Off: saving fails and progress cannot be checked.
+- **Purchases:** what a Studio purchase prompt charges or grants is not verified here. Do not confirm one without approval.
+- **More players:** **Server & Clients** in the testing modes runs several clients, started by the user ([testing modes](https://create.roblox.com/docs/en-us/studio/testing-modes)). The tools here are used with one, so multiplayer stays unchecked unless tried.
+- **Devices:** the user can switch the [device simulator](https://create.roblox.com/docs/en-us/studio/device-simulator) and [controller emulator](https://create.roblox.com/docs/en-us/studio/controller-emulator); a skill from `list_roblox_skills` may drive the former. Emulated input is not a real device.
+
 ## Reading a project
 
 Use the Studio MCP's own guidance first (`list_roblox_skills`), then read:

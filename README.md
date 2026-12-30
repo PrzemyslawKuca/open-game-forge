@@ -13,8 +13,8 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **Six commands work so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy`, `/forge:hud` and `/forge:playtest`.**
-> Playtesting has not been tried on a real game yet.
+> OpenGameForge is in early development. **Five commands work so far: `/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy` and `/forge:hud`.**
+> `/forge:playtest` is written but has not been tried on a real game yet.
 > The [specification](docs/spec.md) describes what is being built.
 
 ## Try it
@@ -78,7 +78,7 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 
 ## Commands
 
-`/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy`, `/forge:hud` and `/forge:playtest` are available. The rest are planned.
+`/forge:start`, `/forge:design`, `/forge:plan`, `/forge:economy` and `/forge:hud` are available; `/forge:playtest` is written but untried. The rest are planned.
 
 | Command | Purpose | Stage |
 |---|---|---|

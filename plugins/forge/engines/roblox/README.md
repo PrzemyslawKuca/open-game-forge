@@ -78,12 +78,15 @@ Load the fitting skills from `list_roblox_skills` first (debugging, device simul
 | press and click | `user_keyboard_input`, `user_mouse_input` |
 | see | `screen_capture` on `Client` |
 | errors | `get_console_output` |
-| read values | `execute_luau` on `Server` or `Client`, reading only |
+| read values | `execute_luau` on `Server` or `Client`; writes only as the command allows |
 
-- **Saved data:** with **Studio Access to API Services** on (Game Settings > Security), a playtest reads and writes the game's real data stores, so the tester may not look like a new player. With it off, saving fails and progress cannot be checked.
-- **Purchases:** Studio purchase prompts do not charge Robux, but the game's receipt code still runs and may grant and save items.
-- **One player only:** trading, teams and other multiplayer features stay unchecked.
-- **Devices:** the device emulator is switched by the user unless a skill shows a way. Gamepad and touch input sent by tools is not the same as a real device.
+In a playtest, `execute_luau` targets only `Server` or `Client`. `Edit` stays
+available during Play and its changes are kept, so this command never uses it.
+
+- **Saved data:** by default Studio cannot reach data stores. With **Enable Studio Access to API Services** (File > Experience Settings > Security) a playtest uses the live game's data ([data stores](https://create.roblox.com/docs/en-us/cloud-services/data-stores)). Ask the user whether it is on. On: the tester may not be a new player, and anything changed can be saved; suggest a separate test copy. Off: saving fails and progress cannot be checked.
+- **Purchases:** what a Studio purchase prompt charges or grants is not verified here. Do not confirm one without approval.
+- **More players:** **Server & Clients** in the testing modes runs several clients, started by the user ([testing modes](https://create.roblox.com/docs/en-us/studio/testing-modes)). The tools here are used with one, so multiplayer stays unchecked unless tried.
+- **Devices:** the user can switch the [device simulator](https://create.roblox.com/docs/en-us/studio/device-simulator) and [controller emulator](https://create.roblox.com/docs/en-us/studio/controller-emulator); a skill from `list_roblox_skills` may drive the former. Emulated input is not a real device.
 
 ## Reading a project
 

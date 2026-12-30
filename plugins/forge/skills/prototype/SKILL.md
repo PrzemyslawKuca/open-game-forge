@@ -17,6 +17,9 @@ Read these first:
 
 ## Before
 
+Without `forge/state.md`, ask whether this folder is the game folder before
+creating anything.
+
 Read `forge/design.md`. Without a design, ask the user for three things: what the
 player does, what repeats, and why they would come back. A full design is not
 required; suggest `/forge:design` for later.

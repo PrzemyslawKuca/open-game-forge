@@ -1,6 +1,6 @@
 # Forge: specification
 
-Status: **draft**. Implemented so far: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud` (`prototype`, `build` and `playtest` are not yet tried on a real game; HUD is design and mockups only).
+Status: **draft**. All commands for Roblox are written. `start`, `design`, `plan`, `economy` and `hud` have been tried on sample projects; none has changed a real game yet.
 
 Forge is a Claude Code plugin that guides a person from an idea to a playable game, and improves games that already exist. Roblox comes first; Unity and Unreal are planned (see [Engines](#10-engines)).
 
@@ -51,11 +51,10 @@ A game can also be built from simple parts only.
 | `/forge:animate` | Animates characters, objects and interface in the confirmed style | animations | 3 |
 | `/forge:audit` | Security, data saving, mobile performance | audit report | 3 |
 | `/forge:publish` | Prepares the release: icon, thumbnails, description, age questionnaire, rules for paid random items | release checklist and assets | 3 |
-| `/forge:analytics` * | Compares real player data with the simulation | report | 3 |
-| `/forge:localize` * | Translates the game | translations | 3 |
-| `/forge:audio` * | Music and sound effects | audio | 3 |
+| `/forge:analytics` | Compares real player data with the simulation | report | 3 |
+| `/forge:localize` | Translates the game | translations | 3 |
+| `/forge:audio` | Music and sound effects | audio | 3 |
 
-\* Proposed names. The features are agreed, the command names are not.
 
 ## 4. Flow for a new game
 
@@ -237,6 +236,6 @@ Where this specification names Studio, places or Robux, it describes the Roblox 
 
 - A real trial run: how long it lasts, what stops it, resume after a usage limit.
 - How to keep the computer awake.
-- How models get from Blender into Studio. It likely goes through an Open Cloud upload, which needs credentials and upload consent.
+- Blender to Studio: by file import or an Open Cloud upload through the Studio MCP (documented, not tried).
 - What a playtest can really do through the MCP, especially touch and gamepad input.
-- Where analytics data can be read from.
+- Analytics: the Creator Dashboard or the Open Cloud analytics query API (documented, not tried).

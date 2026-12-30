@@ -13,25 +13,28 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. **Written so far: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud`.**
-> `prototype`, `build` and `playtest` have not been tried on a real game yet. Try them on a copy first.
+> OpenGameForge is in early development. All 15 commands for Roblox are written.
+> `start`, `design`, `plan`, `economy` and `hud` have been tried on sample projects.
+> The rest have **not been tried on a real game yet**: use them on a copy first.
 > The [specification](docs/spec.md) describes what is being built.
 
 ## Try it
 
 You need Claude Code and Roblox Studio with its MCP server. `/forge:start` helps you connect them.
 
-```bash
-git clone https://github.com/PrzemyslawKuca/open-game-forge.git
-```
-
-Then open Claude Code in the folder of your game, pointing it at the plugin:
+Install it in Claude Code:
 
 ```bash
-claude --plugin-dir /path/to/open-game-forge/plugins/forge
+claude plugin marketplace add PrzemyslawKuca/open-game-forge
 ```
 
-and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works.
+```bash
+claude plugin install forge@open-game-forge
+```
+
+To get newer versions, run `claude plugin update forge@open-game-forge`.
+
+Then open Claude Code in the folder of your game and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works.
 
 Then run `/forge:design`. It interviews you, proposes ideas, a genre, a style and a name, can work from your pictures, and saves the result as `forge/design.md`.
 
@@ -47,7 +50,17 @@ Run `/forge:hud` to design the interface and compare mockups for phone, tablet, 
 
 Run `/forge:playtest` to have Claude play the game as a new player and report what blocks or confuses them.
 
-`prototype` builds only in an empty place and `build` changes your game; the other commands do not change it. Playing a game can write to its saved data, so Forge asks about that first.
+Later, as your game needs them:
+
+| Command | For |
+|---|---|
+| `/forge:model`, `/forge:animate`, `/forge:audio` | models, movement and sound in your game's style |
+| `/forge:localize` | other languages |
+| `/forge:audit` | cheating, lost progress and performance on phones |
+| `/forge:publish` | getting ready for release; you press Publish |
+| `/forge:analytics` | what real players do |
+
+`build`, `model`, `animate`, `audio`, `localize` and event recording in `analytics` change your game, and make a restore point first. `prototype` builds only in an empty place. Playing a game can write to its saved data, so Forge asks about that first.
 
 ## Why
 
@@ -82,7 +95,7 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 
 ## Commands
 
-`/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud` are written; `prototype`, `build` and `playtest` are untried. The rest are planned.
+All are written. See the note above for which have been tried.
 
 | Command | Purpose | Stage |
 |---|---|---|
@@ -98,8 +111,11 @@ Blender with its MCP server is optional. Jira or GitHub only if you track tasks 
 | `/forge:animate` | Animate characters, objects and interface | 3 |
 | `/forge:audit` | Check security, saved data and performance | 3 |
 | `/forge:publish` | Prepare a release | 3 |
+| `/forge:analytics` | Compare what players do with the plan | 3 |
+| `/forge:localize` | Translate the game | 3 |
+| `/forge:audio` | Add music and sound effects | 3 |
 
-Analytics, translations and audio are also planned for stage 3. See the [full command list](docs/spec.md#3-commands).
+See the [specification](docs/spec.md#3-commands) for what each one produces.
 
 ## Engines
 

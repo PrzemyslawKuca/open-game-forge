@@ -1,7 +1,6 @@
 {
   "name": "forge",
-  "version": "0.1.0",
-  "description": "Early development: guidance from a game idea to a playable game",
+  "description": "Early development: from a game idea to a playable and published Roblox game",
   "author": { "name": "Przemysław Kuca" },
   "license": "MIT"
 }

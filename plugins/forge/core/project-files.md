@@ -12,6 +12,9 @@ forge/
   hud.json       interface layout, written by /forge:hud, explained in hud.md
   plan.md        milestones and task index, written by /forge:plan
   references/    the user's screenshots, art and models
+  assets.md      models and sounds added: source, ID, creator
+  localization.csv  translations
+  release/       drafts and checklist from /forge:publish
   tasks/         local tracker only
   reports/       test and run reports
 ```
@@ -33,6 +36,8 @@ forge/
 - Demo place: <where /forge:prototype built>
 - Prototype: continue | change | drop
 - Last task: <last finished task>
+- Audit: <date of the last audit>
+- Publish: prepared <date> | done
 - Consents: <approvals given for an unattended run, with date>
 - Next: <one sentence>
 - Updated: <YYYY-MM-DD>

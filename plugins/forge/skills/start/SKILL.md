@@ -49,7 +49,7 @@ Update `forge/state.md`. Then tell the user, in this order:
 
 1. what is now known about their project,
 2. the next step, from the table below,
-3. whether that step is available.
+3. what they can also ask for.
 
 | State | Next step | Command |
 |---|---|---|
@@ -57,8 +57,11 @@ Update `forge/state.md`. Then tell the user, in this order:
 | approved design of a new game, no `Prototype` verdict and no `plan.md` | try the idea (optional) | `/forge:prototype` |
 | no `plan.md`, or an approved feature it does not cover | plan the tasks | `/forge:plan` |
 | `todo` or `blocked` tasks in `plan.md` | build | `/forge:build` |
-| all tasks `done` or `dropped` | test and balance | `/forge:playtest` |
+| all tasks `done` or `dropped`, no playtest report | test and balance | `/forge:playtest` |
+| playtest done, no `Audit:` | check security, saving and performance | `/forge:audit` |
+| audit done, no `Publish:` | prepare the release | `/forge:publish` |
+| `Publish: done` | see how players behave | `/forge:analytics` |
 
-Available in this version: `/forge:start`, `/forge:design`, `/forge:prototype`, `/forge:plan`, `/forge:build`, `/forge:playtest`, `/forge:economy` and `/forge:hud` (the last two, balance and interface, at any point after the design). When the next step's command is missing, say so plainly and stop. The user can ask for help in ordinary conversation; present that as help outside the Forge workflow.
+Also available when the user asks, at any point after the design: `/forge:economy` (balance), `/forge:hud` (interface), `/forge:model`, `/forge:animate`, `/forge:audio` and `/forge:localize`. Present work outside these commands as help outside the Forge workflow.
 
 Blender is only needed to make models. When the user asks about models, read `${CLAUDE_PLUGIN_ROOT}/core/blender.md`.

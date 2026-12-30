@@ -1,6 +1,21 @@
 # Roblox adapter
 
-Status: covers what the stage 1 commands need. Other sections arrive with their commands.
+Connection, projects, building and playtesting are here. Read a topic file only when
+the command needs it:
+
+| Topic | File |
+|---|---|
+| models | [models.md](models.md) |
+| animation | [animation.md](animation.md) |
+| sound | [audio.md](audio.md) |
+| translation | [localization.md](localization.md) |
+| security, saved data, performance | [audit.md](audit.md) |
+| release | [publishing.md](publishing.md) |
+| player data | [analytics.md](analytics.md) |
+
+The documentation facts in the topic files were read on 2026-12-30 and have not
+been tried in a game. Roblox's own skills (`list_roblox_skills`) go further; load
+the ones named.
 
 Tool names below are bare; your MCP prefix may differ.
 

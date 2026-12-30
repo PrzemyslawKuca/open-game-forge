@@ -67,6 +67,24 @@ Sources: [adaptive design](https://create.roblox.com/docs/en-us/production/publi
 
 Verify with Studio's device and controller emulators.
 
+## Playtesting
+
+Load the fitting skills from `list_roblox_skills` first (debugging, device simulator).
+
+| Need | Tool |
+|---|---|
+| start and stop | `start_stop_play`; `get_studio_state` for the current mode |
+| move | `character_navigation`, to a position or instance |
+| press and click | `user_keyboard_input`, `user_mouse_input` |
+| see | `screen_capture` on `Client` |
+| errors | `get_console_output` |
+| read values | `execute_luau` on `Server` or `Client`, reading only |
+
+- **Saved data:** with **Studio Access to API Services** on (Game Settings > Security), a playtest reads and writes the game's real data stores, so the tester may not look like a new player. With it off, saving fails and progress cannot be checked.
+- **Purchases:** Studio purchase prompts do not charge Robux, but the game's receipt code still runs and may grant and save items.
+- **One player only:** trading, teams and other multiplayer features stay unchecked.
+- **Devices:** the device emulator is switched by the user unless a skill shows a way. Gamepad and touch input sent by tools is not the same as a real device.
+
 ## Reading a project
 
 Use the Studio MCP's own guidance first (`list_roblox_skills`), then read:

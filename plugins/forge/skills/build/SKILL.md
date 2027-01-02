@@ -23,6 +23,8 @@ This command changes the user's game. Read these first:
 2. Connect as the adapter describes, then do **Before the first change** from `changing-the-game.md`, once per run.
 3. Clear `Consents:` in `state.md`: approvals from an earlier run do not carry over.
 
+4. Where a task file and `plan.md` disagree, ask which holds before taking tasks.
+
 Done when the right place is confirmed, a restore point exists and saved data is settled.
 
 ## 2. Preflight for an automatic run

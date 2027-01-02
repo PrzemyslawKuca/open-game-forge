@@ -22,7 +22,7 @@ Forge is a Claude Code plugin that guides a person from an idea to a playable ga
 | Jira or GitHub | only if chosen for task tracking |
 | Python 3 | the economy simulation and HUD mockups |
 
-Each command checks the software and connections it needs before it starts. Missing software is installed with the user's approval, or the user is guided through it. When one is missing, it walks the user through setting it up, step by step. Checks use light calls.
+Each command checks the software and connections it needs before it starts. Missing software is installed with the user's approval, or the user is guided through it. Checks use light calls.
 
 ### Where models come from
 

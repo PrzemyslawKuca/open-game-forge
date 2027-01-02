@@ -22,7 +22,7 @@ This command writes only in `forge/`. It does not change the game.
 
 First make the project ready:
 
-- **No `forge/state.md`:** run steps 1 to 4 of [start](../start/SKILL.md), write the state, then come back here instead of handing over. `${CLAUDE_PLUGIN_ROOT}` in that file means this plugin's folder, two levels above this skill.
+- **No `forge/state.md`:** run steps 1 to 4 of [start](../start/SKILL.md), write the state and `Home.md`, mention the Obsidian vault, then come back here instead of handing over. `${CLAUDE_PLUGIN_ROOT}` in that file means this plugin's folder, two levels above this skill.
 - **`state.md` exists:** check the engine connection and that the open project is the one recorded, as start does. An existing game without `Map: confirmed` gets mapped first (start, step 4).
 
 Then look at `forge/design.md`:

@@ -3,7 +3,7 @@
 When a command needs something that is not on the computer, do not stop with an
 error and do not carry on without it silently. Get it working with the user.
 
-1. **Check** with a harmless command or call, for example `python3 --version`.
+1. **Check** with a harmless command or call, for example `python3 --version`. On a Mac without developer tools this can open an install window: warn the user first.
 2. **Say** what is missing, why this command needs it, and whether it is optional.
 3. **Install it for the user** when one command does it and they approve that exact command. Use a package manager already on the computer; do not install one without asking.
 4. Otherwise **guide them**, one step at a time: the official download page, what to click, what they should see. Wait for them after each step. Passwords and system prompts are theirs.

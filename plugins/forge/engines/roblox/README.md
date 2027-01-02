@@ -36,7 +36,8 @@ Check with `list_roblox_studios`.
 
 In `state.md`, record the place name and ID, or the file path. A place that was never
 saved has neither: record its name, suggest saving it to Roblox, and on resume ask the
-user to confirm it is the same one.
+user to confirm it is the same one. Saving gives it a new name or ID: once the user
+confirms it is the same game, write those to `Project:`.
 
 ### Set up
 

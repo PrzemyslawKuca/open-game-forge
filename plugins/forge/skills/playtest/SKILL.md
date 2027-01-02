@@ -41,6 +41,8 @@ For a later milestone or one feature, test that and the core loop only.
 Connect and confirm the place as **Connection** says. Then tell the user, and wait
 for a yes:
 
+- The open game is the one in `state.md` `Project:`, not the demo place. If it
+  differs, ask them to open the game. Playing the demo is `/forge:prototype`'s job.
 - Play takes over their Studio for a while; they should not touch it.
 - Whether this playtest can write real saved data. Ask if you cannot tell (see **Playtesting**).
 

@@ -1,6 +1,21 @@
 # Roblox adapter
 
-Status: covers what the stage 1 commands need. Other sections arrive with their commands.
+Connection, projects, building and playtesting are here. Read a topic file only when
+the command needs it:
+
+| Topic | File |
+|---|---|
+| models | [models.md](models.md) |
+| animation | [animation.md](animation.md) |
+| sound | [audio.md](audio.md) |
+| translation | [localization.md](localization.md) |
+| security, saved data, performance | [audit.md](audit.md) |
+| release | [publishing.md](publishing.md) |
+| player data | [analytics.md](analytics.md) |
+
+The documentation facts in the topic files were read on 2026-12-30 and have not
+been tried in a game. Roblox's own skills (`list_roblox_skills`) go further; load
+the ones named.
 
 Tool names below are bare; your MCP prefix may differ.
 
@@ -21,7 +36,8 @@ Check with `list_roblox_studios`.
 
 In `state.md`, record the place name and ID, or the file path. A place that was never
 saved has neither: record its name, suggest saving it to Roblox, and on resume ask the
-user to confirm it is the same one.
+user to confirm it is the same one. Saving gives it a new name or ID: once the user
+confirms it is the same game, write those to `Project:`.
 
 ### Set up
 
@@ -46,6 +62,13 @@ claude mcp add --scope user Roblox_Studio -- cmd.exe /c "%LOCALAPPDATA%\Roblox\m
 ```
 
 A green indicator under **Enable Studio as MCP server** shows a client is connected.
+
+## Web API
+
+`open_cloud_invoke` acts on the user's live account. Forge sends only `GET`. The
+two exceptions: an asset upload the user approved ([models.md](models.md),
+Uploading), and the analytics query, a `POST` that only reads. Other methods can
+change live settings or create paid items. Never ask for an API key.
 
 ## Design facts
 

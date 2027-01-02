@@ -31,6 +31,7 @@ first version). Draft features are left out; say so.
 
 - **No `plan.md`:** plan all of it.
 - **Something uncovered:** plan only that, numbering on from the last task, in new milestones.
+- **The design changed inside a covered part** (the user edited it): compare it with the tasks and plan what is missing.
 - **Nothing uncovered:** show progress and ask what to change. Never rewrite or delete tasks that are `doing` or `done`. Tasks the design no longer wants become `dropped`, after the user agrees.
 
 If the design has open questions that change what gets built, settle them now, one

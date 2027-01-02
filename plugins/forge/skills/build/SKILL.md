@@ -14,15 +14,16 @@ This command changes the user's game. Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/modes.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/reports.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/taste.md`
+- `${CLAUDE_PLUGIN_ROOT}/core/changing-the-game.md`
 - `${CLAUDE_PLUGIN_ROOT}/engines/roblox/README.md`
 
 ## 1. Ready to build
 
-1. Read `state.md`, `plan.md`, `design.md` and, for an existing game, `game-map.md`. Without a plan, send the user to `/forge:plan` and stop. For an existing game without `Map: confirmed`, send them to `/forge:start` and stop.
-2. Connect as the adapter describes. The open place must be the one in `state.md` `Project:`. If it differs or is unsaved and you cannot tell, ask; change nothing until the user confirms which place is the game.
-3. Make the restore point from the adapter, once per run, while the user is present.
-4. Clear `Consents:` in `state.md`: approvals from an earlier run do not carry over.
-5. Before the first Play, settle saved data as **Playtesting** in the adapter says. While Play can write live data, test nothing that saves, and tell the user.
+1. Read `state.md`, `plan.md`, `design.md` and, for an existing game, `game-map.md`. Without a plan, send the user to `/forge:plan` and stop.
+2. Connect as the adapter describes, then do **Before the first change** from `changing-the-game.md`, once per run.
+3. Clear `Consents:` in `state.md`: approvals from an earlier run do not carry over.
+
+4. Where a task file and `plan.md` disagree, ask which holds before taking tasks.
 
 Done when the right place is confirmed, a restore point exists and saved data is settled.
 
@@ -49,14 +50,14 @@ Take the first `todo` task whose dependencies are `done`, in plan order. A
 
 1. Set it to `doing` in the tracker and `plan.md`.
 2. Read the task, the parts of the design it names and the existing code it touches. Before anything the player sees or reads, read `forge/style.md`; for interface also `forge/hud.json` and `forge/hud.md` when they exist.
-3. Before changing an existing script, save its current source under `forge/reports/undo/<task number>/`, and note every object you add or change. Load the engine's skills and best practices for it, then build. Stay inside the task; note other problems as new proposals.
+3. Load the engine's skills and best practices for it, then build as `changing-the-game.md` says. A task about a model, an animation or sound also follows that command's skill: `${CLAUDE_PLUGIN_ROOT}/skills/model/SKILL.md`, `animate` or `audio`.
 4. **Test** every acceptance criterion by running the game as the adapter describes. Always check that the game starts, the console shows no errors from this work, and what worked before still works. Follow **Playtesting** in the adapter for what Play may touch.
 5. Passed: save the place as the adapter describes. Only after the save succeeds, set `done` and write `Last task:` to `state.md`. If saving fails, stop the run and report it.
 
 **Set a task aside** (`blocked`, with the reason) when it needs the user and no
 consent covers it, when a matter of taste is open, or after two different attempts
 failed. Leave the game working: undo a half-made change that breaks it, using what you
-noted in step 3. If you cannot restore it, do not save; stop the run and say what
+noted. If you cannot restore it, do not save; stop the run and say what
 is left. Otherwise take the next task that does not depend on it.
 
 In automatic mode, do not stop to ask. Proceed on independent tasks.

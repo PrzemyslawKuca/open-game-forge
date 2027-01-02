@@ -73,5 +73,6 @@ Your own test shows whether it works, never whether it is fun.
 
 Write `forge/reports/prototype.md`: question, scope, what was built, what was
 verified, the user's answers, verdict. Add `Prototype: <verdict>` to `state.md`
-if it exists. On "change", offer to update the design with `/forge:design`.
+if it exists. On "change", offer to update the design with `/forge:design`, and remove
+`Prototype:` from `state.md` once the design has changed.
 On "continue", point to `/forge:plan`.

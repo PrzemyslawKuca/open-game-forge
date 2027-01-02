@@ -22,7 +22,7 @@ This command writes only in `forge/`. It does not change the game.
 
 First make the project ready:
 
-- **No `forge/state.md`:** run steps 1 to 4 of [start](../start/SKILL.md), write the state, then come back here instead of handing over. `${CLAUDE_PLUGIN_ROOT}` in that file means this plugin's folder, two levels above this skill.
+- **No `forge/state.md`:** run steps 1 to 4 of [start](../start/SKILL.md), write the state and `Home.md`, mention the Obsidian vault, then come back here instead of handing over. `${CLAUDE_PLUGIN_ROOT}` in that file means this plugin's folder, two levels above this skill.
 - **`state.md` exists:** check the engine connection and that the open project is the one recorded, as start does. An existing game without `Map: confirmed` gets mapped first (start, step 4).
 
 Then look at `forge/design.md`:
@@ -103,7 +103,9 @@ On approval write `forge/style.md` as `taste.md` describes, from the confirmed
 style, and show it for a quick yes. If it already exists, change only what the
 user agreed to, and check a new feature against it.
 
-Then set the status to approved and remove the `(suggestion)` marks. In
+Then set the status to approved and remove the `(suggestion)` marks. Record the
+main choices, and what was rejected and why, in `decisions.md`, and update
+`Home.md`. In
 `state.md` set the next step, and set `Stage: designed` only if the stage was
 `started`: never move a project back. Offer `/forge:prototype` to try the idea, or
 `/forge:plan` to plan the work, and stop.

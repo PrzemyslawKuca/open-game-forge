@@ -1,0 +1,7 @@
+# Roblox: translation
+
+- [Automatic translation](https://create.roblox.com/docs/en-us/production/localization/automatic-translations.md) is switched on by the user in Creator Hub; it captures text from interface objects with `AutoLocalize` on.
+- **Own translations:** a localization table with `Key`, `Source`, `Context`, `Example` columns and one column per language code. `Source` is case-sensitive; the same `Source` and `Context`, or the same `Key`, may appear once. Limits: 10,000 entries, 2 MB, 1,000 changes per upload ([add translations](https://create.roblox.com/docs/en-us/production/localization/add-translations.md)). The user uploads the CSV: Creator Hub > Localization > Table Management, or **Window > Localization** in Studio.
+- **An upload replaces what differs.** Download the existing table first and edit that copy: a removed or blanked translation of an existing source can be deleted and locked ([add translations](https://create.roblox.com/docs/en-us/production/localization/add-translations.md)).
+- **Text with values:** `{Name}` or `{Name:int}`; keep every placeholder unchanged in translations ([dynamic content](https://create.roblox.com/docs/en-us/production/localization/translate-dynamic-content.md)). One entry uses either all text or all number specifiers.
+- **In code:** `LocalizationService:GetTranslatorForPlayerAsync` in `pcall`, then `FormatByKey` ([scripting](https://create.roblox.com/docs/en-us/production/localization/localize-with-scripting.md)).

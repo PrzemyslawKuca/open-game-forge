@@ -50,7 +50,9 @@ numbers, and update `plan.md`.
 
 ## 3. Draft
 
-Write milestones and tasks as `tasks.md` describes. A task that makes something the
+Write milestones and tasks as `tasks.md` describes. Include the look without being
+asked: light and mood in the first milestone, and effects for the moments a player
+should feel. A task that makes something the
 player sees or reads has the criterion "matches `forge/style.md`", when that file
 exists. "Later" stays out. For an
 existing game, fit tasks to the systems in the map and start with a task that

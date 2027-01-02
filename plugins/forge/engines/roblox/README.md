@@ -8,6 +8,7 @@ the command needs it:
 | models | [models.md](models.md) |
 | animation | [animation.md](animation.md) |
 | sound | [audio.md](audio.md) |
+| light and effects | [effects.md](effects.md) |
 | translation | [localization.md](localization.md) |
 | security, saved data, performance | [audit.md](audit.md) |
 | release | [publishing.md](publishing.md) |

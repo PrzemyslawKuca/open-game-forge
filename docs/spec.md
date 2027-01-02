@@ -49,6 +49,7 @@ A game can also be built from simple parts only.
 | `/forge:hud` | Designs the interface for the chosen devices | HUD design (built by `/forge:build`) | 2 |
 | `/forge:model` | Makes or imports models from the chosen source and brings them into the engine | models | 3 |
 | `/forge:animate` | Animates characters, objects and interface in the confirmed style | animations | 3 |
+| `/forge:effects` | Light, atmosphere, particles and other effects in the confirmed style | effects | 3 |
 | `/forge:audit` | Security, data saving, mobile performance | audit report | 3 |
 | `/forge:publish` | Prepares the release: icon, thumbnails, description, age questionnaire, rules for paid random items | release checklist and assets | 3 |
 | `/forge:analytics` | Compares real player data with the simulation | report | 3 |
@@ -193,7 +194,7 @@ Every test ends with a **short report** in one format:
 |---|---|---|
 | 1 | `start`, `design`, `prototype`, `plan`, `build` with a basic smoke test (the game starts, no errors, the new feature works), existing-game map, both modes | A new small test game (a simple collecting simulator) goes from idea to playable, including one unattended run |
 | 2 | `playtest`, `economy`, `hud` | The test game gets reports with proposed fixes, and its HUD works on the chosen devices |
-| 3 | `model`, `animate`, `audit`, `publish`, `analytics`, `localize`, `audio` | Each command completes its task on the test game |
+| 3 | `model`, `animate`, `audit`, `publish`, `analytics`, `localize`, `audio`, `effects` | Each command completes its task on the test game |
 
 Each stage is also tried on a **copy** of an existing game.
 

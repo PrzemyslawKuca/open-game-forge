@@ -55,7 +55,7 @@ each task. In supervised-per-task mode, take one at a time.
 
 1. Set it to `doing` in the tracker and `plan.md`.
 2. Read the task, the parts of the design it names and the existing code it touches. Before anything the player sees or reads, read `forge/style.md`; for interface also `forge/hud.json` and `forge/hud.md` when they exist.
-3. Load the engine's skills and best practices for it, then build as `changing-the-game.md` says. A task about a model, an animation or sound also follows that command's skill: `${CLAUDE_PLUGIN_ROOT}/skills/model/SKILL.md`, `animate` or `audio`.
+3. Load the engine's skills and best practices for it, then build as `changing-the-game.md` says. A task about a model, an animation, sound, or light and effects also follows that command's skill: `${CLAUDE_PLUGIN_ROOT}/skills/model/SKILL.md`, `animate`, `audio` or `effects`.
 4. **Test** every acceptance criterion by running the game as the adapter describes. Always check that the game starts, the console shows no errors from this work, and what worked before still works. Follow **Playtesting** in the adapter for what Play may touch.
 5. Passed: save the place as the adapter describes. Only after the save succeeds, set `done` and write `Last task:` to `state.md`. If saving fails, stop the run and report it.
 

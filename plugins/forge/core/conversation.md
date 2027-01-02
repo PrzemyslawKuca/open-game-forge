@@ -12,6 +12,8 @@
 - **Do it yourself.** Use the connected tools (the engine's MCP, Blender's, the terminal) for everything they can do: open places, build, set properties, press Play, save, open apps and files, run scripts. Assume MCP is there and check it; never hand the user a step a tool can do.
 - The user does only what no tool can: installing what must be installed by hand, signing in, turning the MCP server on, publishing, and approvals. Say why it has to be them, one step at a time, then check it yourself.
 
+- **Work in parallel.** Independent pieces of real size go to separate agents at the same time, as `${CLAUDE_PLUGIN_ROOT}/core/parallel.md` describes.
+
 ## Moving on
 
 The user never has to type a command to reach the next step. Where this plugin

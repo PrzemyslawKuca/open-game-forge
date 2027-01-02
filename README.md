@@ -42,7 +42,7 @@ Then `/forge:prototype`, an honest check of the idea and a small playable demo, 
 
 Then `/forge:plan` splits the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
 
-Finally, `/forge:build` works through the tasks in your game, with your approval along the way or on its own. It never publishes.
+Finally, `/forge:build` works through the tasks in your game, several independent ones at once, with your approval along the way or on its own. It never publishes.
 
 At any point after the design, run `/forge:economy` to simulate a crowd of players and find where they get too many or too few resources. The simulation runs on your computer, so a hundred players cost no more tokens than one. It needs Python 3.
 

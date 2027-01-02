@@ -19,7 +19,7 @@ This command changes the user's game. Read these first:
 
 ## 1. Ready to build
 
-1. Read `state.md`, `plan.md`, `design.md` and, for an existing game, `game-map.md`. Without a plan, send the user to `/forge:plan` and stop.
+1. Read `state.md`, `plan.md`, `design.md` and, for an existing game, `game-map.md`. Without a plan, do `forge:plan` first, then come back.
 2. Connect as the adapter describes, then do **Before the first change** from `changing-the-game.md`, once per run.
 3. Clear `Consents:` in `state.md`: approvals from an earlier run do not carry over.
 

@@ -42,7 +42,7 @@ Connect and confirm the place as **Connection** says. Then tell the user, and wa
 for a yes:
 
 - The open game is the one in `state.md` `Project:`, not the demo place. If it
-  differs, ask them to open the game. Playing the demo is `/forge:prototype`'s job.
+  differs, open it yourself (**Opening places** in the adapter). Playing the demo is `/forge:prototype`'s job.
 - Play takes over their Studio for a while; they should not touch it.
 - Whether this playtest can write real saved data. Ask if you cannot tell (see **Playtesting**).
 

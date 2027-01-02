@@ -13,7 +13,7 @@ Open-source Claude Code skills that will guide you from a game idea to a playabl
 </div>
 
 > [!NOTE]
-> OpenGameForge is in early development. All 15 commands for Roblox are written.
+> OpenGameForge is in early development. All 16 commands for Roblox are written.
 > `start`, `design`, `plan`, `economy` and `hud` have been tried on sample projects.
 > The rest have **not been tried on a real game yet**: use them on a copy first.
 > The [specification](docs/spec.md) describes what is being built.
@@ -55,12 +55,13 @@ Later, as your game needs them:
 | Command | For |
 |---|---|
 | `/forge:model`, `/forge:animate`, `/forge:audio` | models, movement and sound in your game's style |
+| `/forge:effects` | light, atmosphere, particles and other visual effects |
 | `/forge:localize` | other languages |
 | `/forge:audit` | cheating, lost progress and performance on phones |
 | `/forge:publish` | getting ready for release; you press Publish |
 | `/forge:analytics` | what real players do |
 
-`build`, `model`, `animate`, `audio`, `localize` and event recording in `analytics` change your game, and make a restore point first. `prototype` builds only in an empty place. Playing a game can write to its saved data, so Forge asks about that first.
+`build`, `model`, `animate`, `audio`, `effects`, `localize` and event recording in `analytics` change your game, and make a restore point first. `prototype` builds only in an empty place. Playing a game can write to its saved data, so Forge asks about that first.
 
 ## Your notes in Obsidian
 
@@ -113,6 +114,7 @@ All are written. See the note above for which have been tried.
 | `/forge:hud` | Design the interface for phones, tablets, computers and consoles | 2 |
 | `/forge:model` | Make models with Studio generators or Blender, or bring your own | 3 |
 | `/forge:animate` | Animate characters, objects and interface | 3 |
+| `/forge:effects` | Light, atmosphere and visual effects | 3 |
 | `/forge:audit` | Check security, saved data and performance | 3 |
 | `/forge:publish` | Prepare a release | 3 |
 | `/forge:analytics` | Compare what players do with the plan | 3 |
@@ -136,7 +138,7 @@ The commands stay the same for every engine. Only the [engine adapter](plugins/f
 - [x] Agree the scope and write the specification
 - [ ] **Stage 1:** from idea to a playable Roblox game
 - [ ] **Stage 2:** playtesting, economy and interface
-- [ ] **Stage 3:** models, animation, audit, publishing, analytics, translations, audio
+- [ ] **Stage 3:** models, animation, audit, publishing, analytics, translations, audio, effects
 - [ ] **Later:** Unity and Unreal Engine
 
 ## Repository layout

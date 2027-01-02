@@ -75,6 +75,6 @@ the user, in this order:
 | `Publish: prepared` | finish the release with the checklist in `forge/release/` | `/forge:publish` |
 | `Publish: done` | see how players behave | `/forge:analytics` |
 
-Also available when the user asks, at any point after the design: `/forge:economy` (balance), `/forge:hud` (interface), `/forge:model`, `/forge:animate`, `/forge:audio` and `/forge:localize`. Present work outside these commands as help outside the Forge workflow.
+Also available when the user asks, at any point after the design: `/forge:economy` (balance), `/forge:hud` (interface), `/forge:model`, `/forge:animate`, `/forge:audio`, `/forge:effects` and `/forge:localize`. Present work outside these commands as help outside the Forge workflow.
 
 Blender is only needed to make models. When the user asks about models, read `${CLAUDE_PLUGIN_ROOT}/core/blender.md`.

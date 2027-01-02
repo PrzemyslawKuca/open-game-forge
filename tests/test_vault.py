@@ -10,10 +10,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "plugins/forge/tool
 import vault  # noqa: E402
 
 
-def run(folder, settings, running=False):
+def run(folder, settings, running=False, options=()):
     out = io.StringIO()
     with contextlib.redirect_stdout(out), contextlib.redirect_stderr(io.StringIO()):
-        code = vault.main([str(folder)], settings, lambda: running)
+        code = vault.main([*options, str(folder)], settings, lambda: running)
     return code, out.getvalue().strip()
 
 
@@ -39,6 +39,13 @@ class VaultTest(unittest.TestCase):
     def test_a_containing_vault_is_enough(self):
         self.settings.write_text(json.dumps({"vaults": {"a": {"path": str(self.root)}}}))
         self.assertEqual(run(self.folder, self.settings), (0, "already"))
+
+    def test_a_known_folder_needs_no_quitting_and_check_only_reads(self):
+        before = self.settings.read_text()
+        self.assertEqual(run(self.folder, self.settings, options=["--check"]), (0, "missing"))
+        self.assertEqual(self.settings.read_text(), before)
+        run(self.folder, self.settings)
+        self.assertEqual(run(self.folder, self.settings, running=True), (0, "already"))
 
     def test_writes_nothing_while_running_or_on_a_broken_file(self):
         before = self.settings.read_text()

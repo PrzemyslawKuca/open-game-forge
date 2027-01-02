@@ -36,7 +36,8 @@ is not optional; seeing it is the user's choice.
 python3 "${CLAUDE_PLUGIN_ROOT}/tools/graph.py" forge
 ```
 
-Run it on its own, from the game folder (`python` on Windows; without Python see
+`${CLAUDE_PLUGIN_ROOT}` is this plugin's folder: if the text still shows the
+variable, put the full path in its place. Run it on its own, from the game folder (`python` on Windows; without Python see
 [dependencies.md](dependencies.md)). Never write `Graph.canvas` by hand. It writes
 a drawing of the notes and their links, and reports `unlinked` notes and `broken`
 links. Fix those in notes Forge wrote and run it once more; what remains, or sits
@@ -48,13 +49,13 @@ script leaves it alone and says so: ask before using `--replace`.
 Ask once whether they want to see it. If they asked for the graph, just show it.
 
 1. Check Obsidian is installed, and help as [dependencies.md](dependencies.md) says.
-2. The first time, add the folder yourself. Ask once: this edits Obsidian's settings (a backup is kept). With their yes, make sure Obsidian is closed (ask them to quit it if it runs), then:
+2. See whether Obsidian already has the folder:
 
    ```bash
-   python3 "${CLAUDE_PLUGIN_ROOT}/tools/vault.py" forge
+   python3 "${CLAUDE_PLUGIN_ROOT}/tools/vault.py" --check forge
    ```
 
-   If they say no or it fails, guide them: vault switcher (bottom left), **Manage vaults**, **Open folder as vault**, pick this game's `forge` folder.
+   On `missing`, ask once: adding it edits Obsidian's settings (a backup is kept). With their yes, have Obsidian closed (they quit it if it runs) and run the same command without `--check`. If they say no or it fails, guide them: vault switcher (bottom left), **Manage vaults**, **Open folder as vault**, pick this game's `forge` folder.
 3. Open the drawing: `open "obsidian://open?path=<URL-encoded full path to forge/Graph.canvas>"` on macOS, `start "" "obsidian://open?path=..."` on Windows. Run it yourself. If Obsidian does not show the drawing, they click **Graph** in the file list.
 4. Say that Obsidian's own moving graph is there too: Command palette (**Cmd+P**, Windows **Ctrl+P**), **Graph view: Open graph view**, or **Cmd+G** (Windows **Ctrl+G**).
 

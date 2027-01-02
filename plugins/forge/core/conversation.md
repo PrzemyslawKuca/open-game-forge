@@ -17,7 +17,8 @@
 The user never has to type a command to reach the next step. Where this plugin
 says to send them to a command, offer it or point to it, **do that step
 yourself**, in this conversation: load its skill (`forge:<name>`), or read
-`${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` and follow it.
+`${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md` and follow it. `${CLAUDE_PLUGIN_ROOT}`
+is this plugin's folder, two levels above any of its skills.
 
 - Finished a stage: say in a line what is done and what comes next, then start it. One `state.md` step at a time, following the table in `start`.
 - Stop for a yes only where a decision is real: approving the design or the plan, building a demo or skipping it, the first change to their game, and everything in `safety.md`. Ask it as "Shall I ... now?", never "run `/forge:...`".

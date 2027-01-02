@@ -171,5 +171,5 @@ Run this before the first change to a game, not before reading it. Ask the user
 first: saving also keeps their own unsaved edits.
 
 - **Place from Roblox:** `save_place`. It never publishes, and adds a version to the place's version history.
-- **Local file:** ask the user to save it in Studio, then copy the file and work.
+- **Local file:** `save_place`, which writes the file, then copy it and work.
 - **Cannot save** (playtest running, never saved): tell the user what to do and wait.

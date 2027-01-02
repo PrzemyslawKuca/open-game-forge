@@ -5,7 +5,8 @@ description: Start or resume a game project with Forge. Checks the engine connec
 
 # Forge: start
 
-`start` only reads the game. It never changes or saves it; the only files it writes are in `forge/`.
+`start` only reads the game and writes only in `forge/`. The one exception: saving
+their place, with their yes, in order to open another one.
 
 Read these first:
 
@@ -30,7 +31,9 @@ Look for `forge/state.md` in the current folder.
 
 Follow **Detection** and **Connection** in the adapter.
 
-Done when the user has confirmed which open project is theirs. Without a connection, help the user set it up and stop there: nothing else in Forge works without it.
+Done when the user has confirmed which open project is theirs. Without a connection, help the user set it up. Mapping, building and playing wait
+for it; for a new game the idea, design and plan only write in `forge/`, so they go
+on if the user would rather connect later.
 
 ## 3. New or existing game
 

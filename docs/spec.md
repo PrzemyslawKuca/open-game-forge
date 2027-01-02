@@ -40,7 +40,7 @@ A game can also be built from simple parts only.
 | Command | What it does | Main output | Stage |
 |---|---|---|---|
 | `/forge:start` | Detects where the project is and leads to the next step | project state | 1 |
-| `/forge:design` | Interview, analysis and brainstorming | game design document | 1 |
+| `/forge:design` | Proposes a concept, analyses and brainstorms | game design document | 1 |
 | `/forge:prototype` | Builds a small playable demo to check whether the idea is fun | demo and a verdict | 1 |
 | `/forge:plan` | Splits the design into milestones and tasks | tasks in the chosen tracker | 1 |
 | `/forge:build` | Works through the tasks | the game, progress notes | 1 |
@@ -89,7 +89,7 @@ No separate web renderer such as three.js: it cannot run inside Roblox, so its r
 
 ### Creative partner
 
-`/forge:design` does more than collect answers. It contributes ideas.
+`/forge:design` does more than collect answers. It takes the initiative: it proposes a whole concept first and asks only what it cannot choose itself.
 
 - **Starting from anything:** a full concept, a vague idea, a few reference images, or nothing at all.
 - **Genre:** helps choose one. It is not limited to a fixed list: it can mix genres or propose an unusual one, and says what each choice means for scope and difficulty.

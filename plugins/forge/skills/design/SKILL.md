@@ -1,6 +1,6 @@
 ---
 name: design
-description: Shape a game idea into a design document with Forge. Interviews the user, brainstorms, proposes genre, name, story, visual style and interface, and follows their screenshots or models. Use when the user wants to invent or develop a game idea, choose a name or style, or plan a new feature for an existing game.
+description: Shape a game idea into a design document with Forge. Brainstorms, proposes genre, name, story, visual style and interface, and follows their screenshots or models. Use when the user wants to invent or develop a game idea, choose a name or style, or plan a new feature for an existing game.
 ---
 
 # Forge: design
@@ -14,11 +14,12 @@ Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/safety.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/project-files.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/taste.md`: your point of view, and the style guide.
+- `${CLAUDE_PLUGIN_ROOT}/core/obsidian.md`: the game's graph.
 - [design-template.md](design-template.md), the shape of the result.
 
 This command writes only in `forge/`. It does not change the game.
 
-## Before the interview
+## Before the concept
 
 First make the project ready:
 
@@ -27,8 +28,8 @@ First make the project ready:
 
 Then look at `forge/design.md`:
 
-- **None:** interview from the beginning.
-- **Draft:** summarise what is settled and continue with the first unsettled topic, in interview order.
+- **None:** propose a concept, see [Propose first](#propose-first).
+- **Draft:** summarise it, fill what is open with your own proposals and ask what to change.
 - **Approved:** if there is no `forge/style.md`, offer to write it (see [Finish](#finish)). Then ask what the user wants.
   - A small change: edit only that, after they agree to the wording.
   - A new feature: add a `## Feature: <name>` section with its own `Status: draft`, covering only the topics the feature touches, including its own first version. The rest of the design stays approved.
@@ -37,19 +38,17 @@ Then look at `forge/design.md`:
 
 For an existing game, read `forge/game-map.md`. The design describes what to add or change; keep what the map shows unless the user wants it different.
 
-## Interview
+## Propose first
 
-Ask what the user already has: a full concept, a loose idea, pictures or models, or
-nothing. Start from that and skip what it already answers.
+Do not interview topic by topic. Take what the user already gave (an idea, pictures,
+models or nothing) and come back with a **whole concept**.
 
-Work through the topics below in order. One question per message, with your
-recommended answer. When the user has no opinion, offer two or three directions
-that really differ, say which you would pick and why, and let them mix parts.
-Do this for characters, world, visual style and interface even when the user has a
-rough opinion, so they have something to compare.
+- Before it, ask at most one message's worth: what they would love to make and anything they are set on, only if they have not said. With nothing from them, skip asking and propose three different games in a few lines each; say which you would build.
+- Fill every topic below yourself, with your best choice. Mark it `(suggestion)`.
+- Show it short: the pitch, the core loop, what makes it special, the look, the first version. Add one or two bold ideas they did not ask for, and two directions the game could take instead, for the parts where taste matters most (look, world).
+- Then ask what to change, and change it. Repeat until they are happy. Ask a separate question only for a choice that would reshape the game and that you cannot make.
 
-If the user asks you to decide, fill the remaining topics with your recommendations
-and show them together. Approval is still required.
+The topics:
 
 1. **Idea:** what the player does, and why it is fun.
 2. **References:** see [The user's material](#the-users-material).
@@ -63,8 +62,8 @@ and show them together. Approval is still required.
 10. **Name:** see [Name](#name).
 11. **First version:** the smallest version worth playing, and what waits for later.
 
-Write `design.md` with status draft after the first answer and update it after each
-settled topic, so an interrupted conversation loses nothing. Mark what you added and
+Write `design.md` with status draft with the first proposal and update it after each
+change, so an interrupted conversation loses nothing. Mark what you added and
 the user has not accepted with `(suggestion)`; remove the mark when they accept it,
 and the text when they reject it.
 
@@ -107,5 +106,6 @@ Then set the status to approved and remove the `(suggestion)` marks. Record the
 main choices, and what was rejected and why, in `decisions.md`, and update
 `Home.md`. In
 `state.md` set the next step, and set `Stage: designed` only if the stage was
-`started`: never move a project back. Offer `/forge:prototype` to try the idea, or
+`started`: never move a project back. Write the element notes and offer the graph
+as `obsidian.md` describes. Offer `/forge:prototype` to try the idea, or
 `/forge:plan` to plan the work, and stop.

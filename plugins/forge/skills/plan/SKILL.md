@@ -12,6 +12,7 @@ Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/project-files.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/tasks.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/modes.md`
+- `${CLAUDE_PLUGIN_ROOT}/core/obsidian.md`
 
 Planning reads `forge/` and writes tasks. It needs no engine connection and does
 not change the game.
@@ -37,12 +38,12 @@ first version). Draft features are left out; say so.
 If the design has open questions that change what gets built, settle them now, one
 at a time, and record the answers in the design.
 
-## 2. Ask
+## 2. Tracker and mode
 
-One at a time, each with a recommendation. Skip what `state.md` already records.
-
-1. **Tracker:** local files (recommended for a beginner), GitHub or Jira.
-2. **Mode:** supervised (recommended for the first milestone) or automatic. For supervised: stop after each milestone (recommended) or each task.
+Do not ask up front. Unless `state.md` or the user says otherwise, take local files
+and supervised mode, stopping after each milestone. State both when you show the
+plan, with the alternatives in one line (GitHub or Jira; automatic), so one answer
+approves everything.
 
 Change the tracker only when the user asks: move the unfinished tasks, keep their
 numbers, and update `plan.md`.
@@ -63,7 +64,8 @@ approves.
 
 ## 4. Save
 
-Write `plan.md` and the tasks in the tracker. In `state.md` set `Tracker`, `Mode`,
+Write `plan.md` and the tasks in the tracker. Link each task to the element notes
+it builds, and offer the graph as `obsidian.md` describes. In `state.md` set `Tracker`, `Mode`,
 the next step, and `Stage: planned` (also when new tasks reopen a `done` project;
 leave `building` as it is).
 

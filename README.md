@@ -36,7 +36,7 @@ To get newer versions, run `claude plugin update forge@open-game-forge`.
 
 Then open Claude Code in the folder of your game and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works.
 
-Then run `/forge:design`. It interviews you, proposes ideas, a genre, a style and a name, can work from your pictures, and saves the result as `forge/design.md`.
+Then run `/forge:design`. It proposes a whole concept, with a genre, a style and a name, for you to change, can work from your pictures, and saves the result as `forge/design.md`.
 
 Then run `/forge:prototype` for an honest check of the idea and a small playable demo, built in an empty place.
 
@@ -64,7 +64,7 @@ Later, as your game needs them:
 
 ## Your notes in Obsidian
 
-Everything Forge knows about your game is Markdown in the `forge/` folder: the design, style guide, decisions, tasks and reports, linked to each other. Open it in [Obsidian](https://obsidian.md) with **Open folder as vault**, or keep your game folder inside a vault you already have. What you edit there, Forge reads.
+Everything Forge knows about your game is Markdown in the `forge/` folder: the design, style guide, decisions, tasks and reports, linked to each other. Open it in [Obsidian](https://obsidian.md) with **Open folder as vault**, or keep your game folder inside a vault you already have. What you edit there, Forge reads. Each mechanic, currency, place and character has its own linked note, so the graph view shows how your game fits together.
 
 ## Why
 

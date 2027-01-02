@@ -41,7 +41,9 @@ Skip for a new game.
 
 Follow **Reading a project** in the adapter, using read-only tools, and write `forge/game-map.md` in the format from `project-files.md`. If that file already exists, update it and keep the user's corrections.
 
-Show the user a short summary and ask them to correct it. Done when they confirm it; then add `Map: confirmed` to `state.md`.
+Show the user a short summary and ask them to correct it. Done when they confirm it; then add `Map: confirmed` to `state.md`. Write
+element notes for what you found and offer the graph, as
+`${CLAUDE_PLUGIN_ROOT}/core/obsidian.md` describes.
 
 ## 5. Save and hand over
 

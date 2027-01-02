@@ -41,7 +41,9 @@ def register(folder, settings):
     data = json.loads(settings.read_text(encoding="utf-8")) if settings.exists() else {}
     vaults = data.setdefault("vaults", {})
     for vault in vaults.values():
-        root = Path(vault.get("path", "")).resolve()
+        if not isinstance(vault.get("path"), str) or not vault["path"]:
+            continue
+        root = Path(vault["path"]).resolve()
         if root == folder or root in folder.parents:
             return "already"
     backup = settings.with_name(settings.name + ".forge-backup")

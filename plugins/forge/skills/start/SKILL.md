@@ -62,9 +62,10 @@ the user, in this order:
 |---|---|---|
 | no `design.md`, or one with `Status: draft` | shape the game idea | `/forge:design` |
 | approved design of a new game, no `Prototype` verdict and no `plan.md` | try the idea (optional) | `/forge:prototype` |
-| `Prototype: change` or `drop`, no `plan.md` | rework the idea | `/forge:design` |
+| `Prototype: change` or `drop`, no `plan.md` | rework the idea, once the user wants to | `/forge:design` |
 | no `plan.md`, or an approved feature it does not cover | plan the tasks | `/forge:plan` |
-| `todo`, `doing` or `blocked` tasks in `plan.md` | build | `/forge:build` |
+| `doing` tasks, or `todo` tasks whose dependencies are `done` | build | `/forge:build` |
+| only `blocked` tasks, or tasks waiting on them | tell the user what blocks them and wait | none |
 | all tasks `done` or `dropped`, no playtest report | test and balance | `/forge:playtest` |
 | playtest done, no `Audit:` | check security, saving and performance | `/forge:audit` |
 | audit done, no `Publish:` | prepare the release | `/forge:publish` |

@@ -1,5 +1,6 @@
+import contextlib
+import io
 import json
-import os
 import sys
 import tempfile
 import unittest
@@ -38,23 +39,38 @@ class GraphTest(unittest.TestCase):
             for b in boxes[i + 1:]:
                 self.assertTrue(abs(a[0] - b[0]) >= graph.WIDTH or abs(a[1] - b[1]) >= graph.HEIGHT)
 
-    def test_command_line_inside_a_larger_vault(self):
-        with tempfile.TemporaryDirectory() as root:
-            folder = Path(root, "Games", "forge")
-            Path(root, ".obsidian").mkdir()
+    def test_escaped_pipes_code_and_other_files_are_not_broken(self):
+        notes = {"notes/a.md": "| [[b\\|bee]] | `[[x]]` [[Graph.canvas]] [[hud.json]]", "notes/b.md": ""}
+        _, edges, broken = graph.build(notes)
+        self.assertEqual((edges, broken), ([("notes/a.md", "notes/b.md")], []))
+
+    def test_a_link_to_the_design_counts_as_linked(self):
+        notes = {"notes/a.md": "[[design]]", "design.md": "", "Home.md": "[[notes/b]]", "notes/b.md": ""}
+        self.assertEqual(graph.linked_notes(notes), {"notes/a.md", "design.md"})
+
+    def draw(self, folder, settings, *options):
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            return graph.main([str(folder), *options], settings)
+
+    def test_inside_a_larger_vault_and_keeps_hand_changes(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary).resolve()
+            folder, settings = root / "Games" / "forge", root / "obsidian.json"
+            settings.write_text(json.dumps({"vaults": {"a": {"path": str(root)}, "b": {}}}))
             for name, text in NOTES.items():
                 (folder / name).parent.mkdir(parents=True, exist_ok=True)
                 (folder / name).write_text(text, encoding="utf-8")
-            with open(os.devnull, "w") as quiet:
-                stdout, sys.stdout = sys.stdout, quiet
-                try:
-                    self.assertEqual(graph.main([str(folder)]), 0)
-                finally:
-                    sys.stdout = stdout
-            drawing = json.loads((folder / "Graph.canvas").read_text(encoding="utf-8"))
+            self.assertEqual(self.draw(folder, settings), 0)
+            target = folder / "Graph.canvas"
+            drawing = json.loads(target.read_text(encoding="utf-8"))
             self.assertIn("Games/forge/notes/Iskry.md", [n["file"] for n in drawing["nodes"]])
-            ids = {n["id"] for n in drawing["nodes"]}
-            self.assertTrue(all(e["fromNode"] in ids and e["toNode"] in ids for e in drawing["edges"]))
+            target.write_text(json.dumps(drawing), encoding="utf-8")  # only reformatted
+            self.assertEqual(self.draw(folder, settings), 0)
+            drawing["nodes"][0]["x"] += 10
+            target.write_text(json.dumps(drawing), encoding="utf-8")
+            self.assertEqual(self.draw(folder, settings), 2)
+            self.assertEqual(json.loads(target.read_text(encoding="utf-8")), drawing)
+            self.assertEqual(self.draw(folder, settings, "--replace"), 0)
 
 
 if __name__ == "__main__":

@@ -102,7 +102,8 @@ On approval write `forge/style.md` as `taste.md` describes, from the confirmed
 style, and show it for a quick yes. If it already exists, change only what the
 user agreed to, and check a new feature against it.
 
-Then set the status to approved and remove the `(suggestion)` marks. Record the
+Then set the status to approved, remove the `(suggestion)` marks and any
+`Prototype:` line in `state.md`: the verdict was about the old design. Record the
 main choices, and what was rejected and why, in `decisions.md`, and update
 `Home.md`. In
 `state.md` set the next step, and set `Stage: designed` only if the stage was

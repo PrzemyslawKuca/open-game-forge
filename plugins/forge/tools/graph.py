@@ -8,13 +8,18 @@ notes and prints, as JSON, notes with no link and links that lead nowhere.
 """
 
 import argparse
+import hashlib
 import json
 import math
 import re
 import sys
 from pathlib import Path
 
-LINK = re.compile(r"(?<!!)\[\[([^\]|#\n]+)[^\]\n]*\]\]")
+import vault
+
+LINK = re.compile(r"(?<!!)\[\[([^\]|#\\\n]+)[^\]\n]*\]\]")
+CODE = re.compile(r"```.*?```|`[^`\n]*`", re.S)
+OTHER_FILE = re.compile(r"\.(canvas|json|csv|svg|png|jpe?g|html|rbxlx?)$", re.I)
 TAG = re.compile(r"(?<!\S)#(mechanic|currency|place|character|item|system|screen)\b")
 COLORS = {"mechanic": "5", "currency": "3", "place": "4", "character": "6",
           "item": "2", "system": "1", "screen": "5"}
@@ -38,11 +43,26 @@ def resolve(target, notes):
     return None
 
 
+def linked_notes(notes):
+    """Notes with a link to or from another note; the start page does not count."""
+    linked = set()
+    for name, text in notes.items():
+        if Path(name).stem.lower() == "home":
+            continue
+        for target in LINK.findall(CODE.sub("", text)):
+            found = resolve(target, notes)
+            if found and found != name:
+                linked.update((name, found))
+    return linked
+
+
 def build(notes):
     """Return (shown notes, edges between them, broken links as 'note -> target')."""
     links, broken = set(), []
     for name, text in notes.items():
-        for target in LINK.findall(text):
+        for target in LINK.findall(CODE.sub("", text)):
+            if OTHER_FILE.search(target.strip()):
+                continue
             found = resolve(target, notes)
             if found is None:
                 broken.append(f"{name} -> {target.strip()}")
@@ -93,19 +113,48 @@ def canvas(shown, edges, notes, prefix=""):
     return {"nodes": nodes, "edges": lines}
 
 
-def vault_prefix(folder):
-    """Path of the folder inside a larger vault, which canvas file names start with."""
-    for root in [folder, *folder.parents]:
-        if (root / ".obsidian").is_dir() and root != Path.home():
-            inside = folder.relative_to(root).as_posix()
-            return "" if inside == "." else inside + "/"
+def vault_prefix(folder, settings):
+    """Path of the folder inside a larger Obsidian vault, which canvas file names start with."""
+    try:
+        vaults = json.loads(settings.read_text(encoding="utf-8"))["vaults"].values()
+        roots = [Path(v["path"]).resolve() for v in vaults if isinstance(v.get("path"), str)]
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return ""
+    for root in sorted(roots, key=lambda r: len(r.parts), reverse=True):
+        if root == folder:
+            return ""
+        if root in folder.parents:
+            return folder.relative_to(root).as_posix() + "/"
     return ""
 
 
-def main(argv=None):
+def arrangement(drawing, prefix):
+    """What a person can change by hand, ignoring how the file is formatted."""
+    return sorted(json.dumps([str(n.get("file", "")).removeprefix(prefix), n.get("text"), n.get("label"),
+                              n.get("x"), n.get("y"), n.get("width"), n.get("height")])
+                  for n in drawing.get("nodes", [])) + [len(drawing.get("edges", []))]
+
+
+def fingerprint(drawing, prefix):
+    return hashlib.sha256(json.dumps(arrangement(drawing, prefix)).encode()).hexdigest()
+
+
+def changed_by_hand(target, stamp, prefix):
+    if not target.exists():
+        return False
+    try:
+        current = json.loads(target.read_text(encoding="utf-8"))
+        return stamp.read_text(encoding="utf-8") != fingerprint(current, prefix)
+    except (OSError, ValueError, TypeError, AttributeError):
+        return True
+
+
+def main(argv=None, settings=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("folder", help="the game's forge folder")
-    folder = Path(parser.parse_args(argv).folder).resolve()
+    parser.add_argument("--replace", action="store_true", help="redraw even if the drawing was changed by hand")
+    options = parser.parse_args(argv)
+    folder = Path(options.folder).resolve()
     if not folder.is_dir():
         print(f"Not a folder: {folder}", file=sys.stderr)
         return 1
@@ -114,10 +163,15 @@ def main(argv=None):
     if not shown:
         print("No notes to draw yet.", file=sys.stderr)
         return 1
-    target = folder / "Graph.canvas"
-    drawing = canvas(shown, edges, notes, vault_prefix(folder))
+    target, stamp = folder / "Graph.canvas", folder / ".graph-stamp"
+    prefix = vault_prefix(folder, settings or vault.settings_path())
+    if not options.replace and changed_by_hand(target, stamp, prefix):
+        print("Graph.canvas was changed by hand; left as it is. Use --replace to redraw.", file=sys.stderr)
+        return 2
+    drawing = canvas(shown, edges, notes, prefix)
     target.write_text(json.dumps(drawing, indent=1, ensure_ascii=False), encoding="utf-8")
-    linked = {name for edge in edges for name in edge}
+    stamp.write_text(fingerprint(drawing, prefix), encoding="utf-8")
+    linked = linked_notes(notes)
     print(json.dumps({"written": str(target), "notes": len(shown), "links": len(edges),
                       "unlinked": [n for n in shown if n not in linked], "broken": broken}, indent=1))
     return 0

@@ -36,11 +36,12 @@ is not optional; seeing it is the user's choice.
 python3 "${CLAUDE_PLUGIN_ROOT}/tools/graph.py" forge
 ```
 
-Run it from the game folder (`python` on Windows; without Python see
-[dependencies.md](dependencies.md)). It writes `forge/Graph.canvas`, a drawing of
-the notes and their links. Fix every `unlinked` note and `broken` link it reports
-and run it again. It overwrites only `Graph.canvas`: if the user rearranged that
-file, tell them first, or skip the redraw.
+Run it on its own, from the game folder (`python` on Windows; without Python see
+[dependencies.md](dependencies.md)). Never write `Graph.canvas` by hand. It writes
+a drawing of the notes and their links, and reports `unlinked` notes and `broken`
+links. Fix those in notes Forge wrote and run it once more; what remains, or sits
+in the user's own notes, just mention. If the user rearranged the drawing, the
+script leaves it alone and says so: ask before using `--replace`.
 
 ## Show it
 

@@ -39,7 +39,7 @@ Check with `list_roblox_studios`.
 Open places yourself; do not ask the user to click through Studio.
 
 - `list_place` shows recent, local and owned places and `templates`; `open_place` opens one. A template such as Baseplate gives a new, unsaved place.
-- Both work only from the start page. Before `close_place`, ask, and `save_place` so their work is kept.
+- Both work only from the start page. Before `close_place`, ask, then `save_place` (after the restore-point rules, if this is their first save). Close **only** when it answers `Saved` or `NotNeeded`. Anything else means leave the place open and have them save it.
 - For a new game, open a Baseplate and continue. The one thing left to the user: saving a never-saved place to Roblox the first time, when `save_place` answers `NeedsUserAction`.
 
 In `state.md`, record the place name and ID, or the file path. A place that was never
@@ -135,8 +135,8 @@ Read the whole of each script that owns money, saved data or purchases.
 ## Demo place
 
 Make it yourself (**Opening places**): open the Baseplate template in a Studio
-window that shows the start page. If the only window holds their game, ask, save
-it, close it and open the template; reopen the game afterwards.
+window that shows the start page. If the only window holds their game, close it
+as **Opening places** says, open the template, and reopen the game afterwards.
 
 A demo place passes the check when it is in Edit mode and `script_grep` and
 `search_game_tree` show only the template's content. If it holds anything else,

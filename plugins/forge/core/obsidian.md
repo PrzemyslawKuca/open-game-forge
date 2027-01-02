@@ -38,7 +38,9 @@ python3 "${CLAUDE_PLUGIN_ROOT}/tools/graph.py" forge
 
 `${CLAUDE_PLUGIN_ROOT}` is this plugin's folder: if the text still shows the
 variable, put the full path in its place. Run it on its own, from the game folder (`python` on Windows; without Python see
-[dependencies.md](dependencies.md)). Never write `Graph.canvas` by hand. It writes
+[dependencies.md](dependencies.md)). Run that command whenever you
+write or change element notes, before you report on them: only its own refusal or
+error shows it cannot run. Never write `Graph.canvas` by hand. It writes
 a drawing of the notes and their links, and reports `unlinked` notes and `broken`
 links. Fix those in notes Forge wrote and run it once more; what remains, or sits
 in the user's own notes, just mention. If the user rearranged the drawing, the

@@ -62,6 +62,10 @@ Later, as your game needs them:
 
 `build`, `model`, `animate`, `audio`, `localize` and event recording in `analytics` change your game, and make a restore point first. `prototype` builds only in an empty place. Playing a game can write to its saved data, so Forge asks about that first.
 
+## Your notes in Obsidian
+
+Everything Forge knows about your game is Markdown in the `forge/` folder: the design, style guide, decisions, tasks and reports, linked to each other. Open it in [Obsidian](https://obsidian.md) with **Open folder as vault**, or keep your game folder inside a vault you already have. What you edit there, Forge reads.
+
 ## Why
 
 Making a game takes design, programming, 3D modelling, interface work, balancing and testing.
@@ -91,7 +95,7 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy` and `/forge:hud`.
 Blender with its MCP server is optional. Jira or GitHub only if you track tasks there.
-`/forge:start` guides the Studio setup. Setup on Windows is not tested yet.
+If something is missing, Forge installs it with your approval or walks you through it. Setup on Windows is not tested yet.
 
 ## Commands
 

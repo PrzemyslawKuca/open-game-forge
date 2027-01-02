@@ -4,6 +4,8 @@ Everything Forge remembers lives in `forge/` inside the **game** folder.
 
 ```
 forge/
+  Home.md        start page: links to everything else
+  decisions.md   every agreed assumption, with date and reason
   state.md       where the project is
   game-map.md    existing games only
   design.md      written by /forge:design
@@ -18,6 +20,22 @@ forge/
   tasks/         local tracker only
   reports/       test and run reports
 ```
+
+## Obsidian vault
+
+`forge/` is an [Obsidian](https://obsidian.md) vault: the user reads and edits the
+game's notes there (**Open folder as vault**). It is plain Markdown, so nothing
+breaks without Obsidian. The game folder may also sit inside a vault the user
+already has.
+
+Every command that writes a note keeps these rules:
+
+- **The user's edits win.** Read a note again before writing it, change only what needs changing, and never drop their text. Notes they added are theirs: read them when relevant, do not rewrite them.
+- **Link notes** with `[[wikilinks]]`: a task to its dependencies and the design, a report to what it checked, `[[design]]` rather than a path. In a table use no `|` alias.
+- **Keep file names**: commands find notes by them.
+- **`Home.md`** lists the notes that exist, one line each. Create it with the first note and add new ones.
+- **`decisions.md`**: when the user agrees or changes something about the game, add `- YYYY-MM-DD: what, and why ([[design]])`. A reversal is a new line, not an edit. Check it before proposing what was already rejected.
+- Leave `.obsidian/` alone. Show a picture in a note with `![[name.svg]]`.
 
 ## state.md
 

@@ -22,7 +22,7 @@ Forge is a Claude Code plugin that guides a person from an idea to a playable ga
 | Jira or GitHub | only if chosen for task tracking |
 | Python 3 | the economy simulation and HUD mockups |
 
-Each command checks the connections it needs before it starts. When one is missing, it walks the user through setting it up, step by step. Checks use light calls.
+Each command checks the software and connections it needs before it starts. Missing software is installed with the user's approval, or the user is guided through it. When one is missing, it walks the user through setting it up, step by step. Checks use light calls.
 
 ### Where models come from
 
@@ -122,10 +122,12 @@ Every task has: goal, acceptance criteria, dependencies, status and milestone.
 
 Whatever the tracker, Forge keeps a local state file so that an interrupted run can resume.
 
-Files live in the **game's** folder, not in the Forge repository:
+Files live in the **game's** folder, not in the Forge repository. The `forge/` folder is an Obsidian vault: linked Markdown notes the user can read and edit, with a start page and a log of agreed assumptions. Obsidian is optional.
 
 ```
 <game-folder>/forge/
+  Home.md        start page
+  decisions.md   agreed assumptions, with date and reason
   design.md      game design document
   style.md       style guide
   references/    screenshots, art and models from the user

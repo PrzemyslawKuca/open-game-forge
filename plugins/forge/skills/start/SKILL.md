@@ -45,7 +45,9 @@ Show the user a short summary and ask them to correct it. Done when they confirm
 
 ## 5. Save and hand over
 
-Update `forge/state.md`. Then tell the user, in this order:
+Update `forge/state.md`, and `forge/Home.md` as `project-files.md` describes. The
+first time, tell the user they can open `forge/` as a vault in Obsidian. Then tell
+the user, in this order:
 
 1. what is now known about their project,
 2. the next step, from the table below,

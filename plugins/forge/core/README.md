@@ -10,6 +10,7 @@ or engine tool: that belongs in `../engines/`.
 | [dependencies.md](dependencies.md) | missing software: install or guide |
 | [project-files.md](project-files.md) | files in the game folder |
 | [obsidian.md](obsidian.md) | element notes and the graph |
+| [parallel.md](parallel.md) | splitting work between agents |
 | [tasks.md](tasks.md) | milestones, tasks and trackers |
 | [modes.md](modes.md) | supervised and automatic |
 | [changing-the-game.md](changing-the-game.md) | guards for every command that changes the game |

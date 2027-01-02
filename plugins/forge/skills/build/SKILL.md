@@ -12,6 +12,7 @@ This command changes the user's game. Read these first:
 - `${CLAUDE_PLUGIN_ROOT}/core/project-files.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/tasks.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/modes.md`
+- `${CLAUDE_PLUGIN_ROOT}/core/parallel.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/reports.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/taste.md`
 - `${CLAUDE_PLUGIN_ROOT}/core/changing-the-game.md`
@@ -47,6 +48,10 @@ Tell them what will be set aside, so the morning holds no surprise.
 
 Take the first `todo` task whose dependencies are `done`, in plan order. A
 `blocked` task returns to `todo` when what blocked it is resolved.
+
+When several tasks are ready and change different parts of the game, build them
+together: **Building in waves** in `parallel.md`. The steps below then apply to
+each task. In supervised-per-task mode, take one at a time.
 
 1. Set it to `doing` in the tracker and `plan.md`.
 2. Read the task, the parts of the design it names and the existing code it touches. Before anything the player sees or reads, read `forge/style.md`; for interface also `forge/hud.json` and `forge/hud.md` when they exist.

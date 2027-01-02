@@ -34,13 +34,13 @@ claude plugin install forge@open-game-forge
 
 To get newer versions, run `claude plugin update forge@open-game-forge`.
 
-Then open Claude Code in the folder of your game and run `/forge:start`. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works.
+Then open Claude Code in the folder of your game and run `/forge:start`. From there Forge leads: after each step it moves to the next and asks only for your decisions, so the commands below are for jumping to something. It connects to Studio, records your project in a `forge/` folder and, for an existing game, writes a short map of how it works.
 
-Then run `/forge:design`. It proposes a whole concept, with a genre, a style and a name, for you to change, can work from your pictures, and saves the result as `forge/design.md`.
+Next comes `/forge:design`, which proposes a whole concept, with a genre, a style and a name, for you to change, can work from your pictures, and saves the result as `forge/design.md`.
 
-Then run `/forge:prototype` for an honest check of the idea and a small playable demo, built in an empty place.
+Then `/forge:prototype`, an honest check of the idea and a small playable demo, built in an empty place.
 
-Then run `/forge:plan` to split the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
+Then `/forge:plan` splits the design into milestones and tasks, tracked in local files, GitHub or Jira (the last two are not tested yet).
 
 Finally, `/forge:build` works through the tasks in your game, with your approval along the way or on its own. It never publishes.
 
@@ -64,7 +64,7 @@ Later, as your game needs them:
 
 ## Your notes in Obsidian
 
-Everything Forge knows about your game is Markdown in the `forge/` folder: the design, style guide, decisions, tasks and reports, linked to each other. Open it in [Obsidian](https://obsidian.md) with **Open folder as vault**, or keep your game folder inside a vault you already have. What you edit there, Forge reads. Each mechanic, currency, place and character has its own linked note, so the graph view shows how your game fits together.
+Everything Forge knows about your game is Markdown in the `forge/` folder: the design, style guide, decisions, tasks and reports, linked to each other. Open it in [Obsidian](https://obsidian.md) with **Open folder as vault**, or keep your game folder inside a vault you already have. What you edit there, Forge reads. Each mechanic, currency, place and character has its own linked note, and Forge draws them as a graph you can open, so you see how your game fits together.
 
 ## Why
 
@@ -93,7 +93,7 @@ OpenGameForge ships as a Claude Code plugin called `forge` ("Forge" for short). 
 
 ## Requirements
 
-Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy` and `/forge:hud`.
+Claude Code and Roblox Studio with its MCP server. Python 3 for `/forge:economy`, `/forge:hud` and the game's graph.
 Blender with its MCP server is optional. Jira or GitHub only if you track tasks there.
 If something is missing, Forge installs it with your approval or walks you through it. Setup on Windows is not tested yet.
 

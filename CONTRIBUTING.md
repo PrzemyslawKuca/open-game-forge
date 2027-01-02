@@ -21,7 +21,7 @@ Thank you for helping. The project is in early development, so feedback on the
 
 ## Writing skills
 
-- Workflow goes in `skills/`, shared rules in `core/`, engine details in `engines/`.
+- Workflow goes in `skills/`, shared rules in `core/`, engine details in `engines/`, scripts shared by commands in `tools/`.
 - Write instructions in English. The skill itself talks to the user in their language.
 - Keep `SKILL.md` short and move long material to separate files.
 - Add a command only when it works. Try it on a real game first.

@@ -48,7 +48,7 @@ One question per demo. If the scope needs more than a few scripts, cut it.
 
 ## 3. Build in an empty place
 
-Never build the demo inside an existing game. Follow **Demo place** in the engine
+Never build the demo inside an existing game. Open an empty place yourself, as **Demo place** in the engine
 adapter and continue only when the place passes its check.
 
 Build within the agreed scope, following **Building** in the adapter. Anything
@@ -75,4 +75,4 @@ Write `forge/reports/prototype.md`: question, scope, what was built, what was
 verified, the user's answers, verdict. Add `Prototype: <verdict>` to `state.md`
 if it exists. On "change", offer to update the design with `/forge:design`, and remove
 `Prototype:` from `state.md` once the design has changed.
-On "continue", point to `/forge:plan`.
+On "continue", go on to the plan (`forge:plan`); on "change", to the design.

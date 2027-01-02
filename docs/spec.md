@@ -20,7 +20,7 @@ Forge is a Claude Code plugin that guides a person from an idea to a playable ga
 | The engine's editor with its MCP (Roblox: Roblox Studio) | everything |
 | Blender with its MCP | optional: one way to make models, and reading supplied 3D files |
 | Jira or GitHub | only if chosen for task tracking |
-| Python 3 | the economy simulation and HUD mockups |
+| Python 3 | the economy simulation, HUD mockups and the game graph |
 
 Each command checks the software and connections it needs before it starts. Missing software is installed with the user's approval, or the user is guided through it. Checks use light calls.
 

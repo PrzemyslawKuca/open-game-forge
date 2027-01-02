@@ -32,7 +32,15 @@ Check with `list_roblox_studios`.
 
 - **One place open:** say its name and ask the user to confirm it is the game.
 - **Several:** ask which one.
-- **None:** ask the user to open a place in Studio (a new Baseplate is fine for a new game). If one is already open, check that **Enable Studio as MCP server** is on.
+- **None:** start Studio yourself (`open -a RobloxStudio` on macOS) and check again. If it still does not appear, Studio is missing or its MCP server is off: see **Set up**.
+
+## Opening places
+
+Open places yourself; do not ask the user to click through Studio.
+
+- `list_place` shows recent, local and owned places and `templates`; `open_place` opens one. A template such as Baseplate gives a new, unsaved place.
+- Both work only from the start page. Before `close_place`, ask, and `save_place` so their work is kept.
+- For a new game, open a Baseplate and continue. The one thing left to the user: saving a never-saved place to Roblox the first time, when `save_place` answers `NeedsUserAction`.
 
 In `state.md`, record the place name and ID, or the file path. A place that was never
 saved has neither: record its name, suggest saving it to Roblox, and on resume ask the
@@ -126,13 +134,14 @@ Read the whole of each script that owns money, saved data or purchases.
 
 ## Demo place
 
-The user opens it: **File** > **New** > **Baseplate**. Do not close or replace the
-place they have open; Studio can have both.
+Make it yourself (**Opening places**): open the Baseplate template in a Studio
+window that shows the start page. If the only window holds their game, ask, save
+it, close it and open the template; reopen the game afterwards.
 
-Call `list_roblox_studios` and pick the new one. It passes the check when it is in
-Edit mode and `script_grep` and `search_game_tree` show only the template's
-content. If it holds anything else, show what and ask. Pass its `studio_id` on
-every call, so nothing reaches another open place.
+A demo place passes the check when it is in Edit mode and `script_grep` and
+`search_game_tree` show only the template's content. If it holds anything else,
+show what and ask. Pass its `studio_id` on every call, so nothing reaches another
+open place.
 
 Record it in `state.md` as `Demo place:`. `Project:` stays the real game.
 

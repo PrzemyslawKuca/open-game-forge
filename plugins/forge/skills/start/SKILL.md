@@ -1,6 +1,6 @@
 ---
 name: start
-description: Start or resume a game project with Forge. Checks the engine connection, records the project, maps an existing game and names the next step. Use when the user wants to make a new game, improve an existing one, or continue a Forge project.
+description: Start or resume a game project with Forge. Checks the engine connection, records the project, maps an existing game and names the next step. Use when the user wants to make a new game, improve an existing one, continue a Forge project, or see the game's graph in Obsidian.
 ---
 
 # Forge: start
@@ -16,11 +16,14 @@ Read these first:
 Only Roblox is supported today. Its adapter is `${CLAUDE_PLUGIN_ROOT}/engines/roblox/README.md`.
 If the user wants Unity, Unreal or another engine, say it is planned and stop.
 
+If the user only wants the game's graph and `forge/state.md` exists, follow
+`${CLAUDE_PLUGIN_ROOT}/core/obsidian.md` and stop: no engine connection is needed.
+
 ## 1. Find the project
 
 Look for `forge/state.md` in the current folder.
 
-- **Found:** summarise it in a few lines (game, stage, next step). Do step 2 and compare the open project with `state.md`. If they differ, say which two they are, ask the user to open the right one, and wait; leave `state.md` as it is. If they match, go to step 5, or to step 4 when the game is existing and has no confirmed map.
+- **Found:** summarise it in a few lines (game, stage, next step). Do step 2 and compare the open project with `state.md`. If they differ, say which two they are and offer to open the recorded one yourself (**Opening places** in the adapter); leave `state.md` as it is. If they match, go to step 5, or to step 4 when the game is existing and has no confirmed map.
 - **Not found:** ask whether this folder is the game folder. Create nothing until the user agrees. The home folder, a system folder and the Forge repository are not game folders: ask the user to open Claude Code in another folder and run `/forge:start` there.
 
 ## 2. Connect the engine
@@ -52,8 +55,8 @@ first time, tell the user they can open `forge/` as a vault in Obsidian. Then te
 the user, in this order:
 
 1. what is now known about their project,
-2. the next step, from the table below,
-3. what they can also ask for.
+2. the next step, from the table below, and then start it (see **Moving on** in `conversation.md`),
+3. what they can also ask for, in one line.
 
 | State | Next step | Command |
 |---|---|---|

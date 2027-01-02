@@ -22,9 +22,9 @@ not change the game.
 Read `state.md`, `design.md`, `plan.md` if it exists, and for an existing game
 `game-map.md`.
 
-- **No `state.md`:** send the user to `/forge:start` and stop.
-- **No design, or its main `Status:` is draft:** send them to `/forge:design` and stop.
-- **Existing game without `Map: confirmed`:** send them to `/forge:start` and stop.
+- **No `state.md`:** do `forge:start` first, then come back.
+- **No design, or its main `Status:` is draft:** do `forge:design` first, then come back.
+- **Existing game without `Map: confirmed`:** do `forge:start` first, then come back.
 
 What needs planning is every approved part that `plan.md` does not cover: `base`
 (the design's "First version") and each approved `## Feature:` section (its own
@@ -69,4 +69,4 @@ it builds, and offer the graph as `obsidian.md` describes. In `state.md` set `Tr
 the next step, and `Stage: planned` (also when new tasks reopen a `done` project;
 leave `building` as it is).
 
-Point the user to `/forge:build` and stop.
+Then ask whether to start building now, and on yes do it (`forge:build`).

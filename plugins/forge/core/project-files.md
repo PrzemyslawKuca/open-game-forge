@@ -7,6 +7,7 @@ forge/
   Home.md        start page: links to everything else
   decisions.md   every agreed assumption, with date and reason
   notes/         one note per element of the game, see obsidian.md
+  Graph.canvas   the drawn graph of those notes
   state.md       where the project is
   game-map.md    existing games only
   design.md      written by /forge:design

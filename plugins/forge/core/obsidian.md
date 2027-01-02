@@ -26,18 +26,36 @@ without a link. `Home.md` lists them by kind.
 `design.md` stays what commands read; where a note and the design disagree, ask
 which holds.
 
-## Offer to show it
+## Draw the graph
 
-After an approved design, a confirmed game map or an approved plan, write or
-update the element notes, then ask once whether the user wants to see the graph.
-On no, carry on and do not ask again in this session.
+After an approved design, a confirmed game map or an approved plan, and whenever
+the user asks for the graph: write or update the element notes, then draw. Drawing
+is not optional; seeing it is the user's choice.
 
-On yes:
+```bash
+python3 "${CLAUDE_PLUGIN_ROOT}/tools/graph.py" forge
+```
+
+Run it from the game folder (`python` on Windows; without Python see
+[dependencies.md](dependencies.md)). It writes `forge/Graph.canvas`, a drawing of
+the notes and their links. Fix every `unlinked` note and `broken` link it reports
+and run it again. It overwrites only `Graph.canvas`: if the user rearranged that
+file, tell them first, or skip the redraw.
+
+## Show it
+
+Ask once whether they want to see it. If they asked for the graph, just show it.
 
 1. Check Obsidian is installed, and help as [dependencies.md](dependencies.md) says.
-2. The first time, the folder has to be added by hand: in Obsidian open the vault switcher (bottom left), **Manage vaults**, **Open folder as vault**, and pick this game's `forge` folder. Give the full path.
-3. Open the start page: `open "obsidian://open?path=<URL-encoded full path to forge/Home.md>"` on macOS, `start "" "obsidian://open?path=..."` on Windows. This works only for a folder Obsidian already knows.
-4. Tell them to open the graph: Command palette (**Cmd+P**, Windows **Ctrl+P**), then **Graph view: Open graph view**.
+2. The first time, add the folder yourself. Ask once: this edits Obsidian's settings (a backup is kept). With their yes, make sure Obsidian is closed (ask them to quit it if it runs), then:
+
+   ```bash
+   python3 "${CLAUDE_PLUGIN_ROOT}/tools/vault.py" forge
+   ```
+
+   If they say no or it fails, guide them: vault switcher (bottom left), **Manage vaults**, **Open folder as vault**, pick this game's `forge` folder.
+3. Open the drawing: `open "obsidian://open?path=<URL-encoded full path to forge/Graph.canvas>"` on macOS, `start "" "obsidian://open?path=..."` on Windows. Run it yourself. If Obsidian does not show the drawing, they click **Graph** in the file list.
+4. Say that Obsidian's own moving graph is there too: Command palette (**Cmd+P**, Windows **Ctrl+P**), **Graph view: Open graph view**, or **Cmd+G** (Windows **Ctrl+G**).
 
 You cannot see their screen: ask whether the graph appeared. In an automatic run,
-write the notes and open nothing.
+draw and open nothing.
